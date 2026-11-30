@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IA no Anki | Prompts · Meu Locus</title>
+<meta name="description" content="Instale o AnkiConnect e conecte o Claude ao Anki, com avisos de quando abrir ou fechar a janela." />
+<meta property="og:title" content="IA no Anki" />
+<meta property="og:description" content="Instale o AnkiConnect e conecte o Claude ao Anki, com avisos de quando abrir ou fechar a janela." />
+<meta name="theme-color" content="#100C2A" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="../../favicon.svg?v=3" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../estilo.css" />
+</head>
+<body>
+<main class="wrap">
+<div class="top"><span class="marca"><i>meu</i> locus</span><span></span></div>
+<div class="hero"><div class="avatar" role="img" aria-label="Fernanda"></div></div><p class="eyebrow" style="margin-top:18px">Meu Locus · Prompts</p><h1>IA no <i>Anki</i></h1><p class="lead">Crie, revise e organize cards conversando com a IA, direto no seu Anki, sem copiar e colar.</p>
+<div class="box"><b>Como funciona</b>O complemento <b>AnkiConnect</b> abre uma "porta" no seu Anki. A IA fala com essa porta para listar baralhos, criar e editar cards. Você precisa do <a href="../ia-expert/">guia de IA no modo expert</a> feito.</div>
+
+<h2>Parte 1 · Instale o AnkiConnect</h2>
+<div class="passo"><ol class="l">
+<li>Abra o Anki.</li>
+<li>Vá em <b>Ferramentas → Complementos → Obter complementos</b>.</li>
+<li>Cole o código <code>2055492159</code> e clique em OK.</li>
+<li><b>Feche e abra o Anki de novo.</b></li></ol>
+<p class="m">Teste. Com o Anki aberto, no terminal:</p><pre><button class="cp" type="button">Copiar</button>curl localhost:8765 -X POST -d '{"action":"version","version":6}'</pre>
+<p class="m">Se responder <code>{"result": 6, "error": null}</code>, está funcionando. No PowerShell do Windows, use <code>curl.exe</code> no lugar de <code>curl</code>.</p></div>
+
+<h2>Parte 2 · A regra de ouro: Anki aberto ou fechado?</h2>
+<div class="box aviso"><b>Leia isto antes de qualquer coisa</b>O Anki não gosta de dois "donos" ao mesmo tempo. Escolha <b>um</b> caminho por vez.</div>
+<table>
+<tr><th>Situação</th><th>Anki</th><th>Por quê</th></tr>
+<tr><td>Criar, ler ou editar cards via AnkiConnect</td><td><b>ABERTO</b></td><td>A "porta" só existe enquanto o Anki roda.</td></tr>
+<tr><td>Mexer direto no arquivo da coleção (<code>collection.anki2</code>), em lote grande ou tarefas que o AnkiConnect não cobre</td><td><b>FECHADO</b></td><td>Se o Anki estiver aberto, ele pode sobrescrever a alteração ou corromper a coleção.</td></tr>
+<tr><td>Antes de qualquer mudança em massa</td><td>-</td><td>Faça um <b>backup</b>: <i>Arquivo → Exportar</i> (coleção completa, <code>.colpkg</code>).</td></tr>
+<tr><td>Depois de terminar</td><td>Abrir e <b>sincronizar</b></td><td>Para o AnkiWeb e o celular receberem as mudanças.</td></tr></table>
+<p>Por isso, no arquivo de instruções da IA (abaixo), você manda ela <b>avisar</b> quando for a hora de abrir ou fechar a janela do Anki, e esperar a sua confirmação.</p>
+
+<h2>Parte 3 · Ensine a IA a falar com o Anki</h2>
+<p>Crie uma pasta <code>anki-ia</code> e, dentro dela, um arquivo chamado <code>CLAUDE.md</code> (a IA lê esse arquivo toda vez que abre). Cole:</p><pre class="txt"><button class="cp" type="button">Copiar</button># Regras para trabalhar com o meu Anki
+
+- Use o AnkiConnect em http://localhost:8765 (curl, versão 6).
+- Ações úteis: deckNames, findNotes, notesInfo, addNote, updateNoteFields, addTags, sync.
+- AnkiConnect só funciona com o Anki ABERTO. Se der erro de conexão, me peça para abrir o Anki e espere eu confirmar.
+- NUNCA edite o arquivo collection.anki2 com o Anki aberto. Se essa for a única opção, me peça para FECHAR o Anki, espere a confirmação, faça um backup antes e me avise quando eu puder reabrir.
+- Antes de criar ou alterar mais de 10 cards, me mostre uma amostra de 3 e espere o meu OK.
+- Nunca apague cards. Para remover algo, só adicione a tag 'revisar-apagar'.
+- Ao terminar, me peça para sincronizar o Anki.</pre>
+<p>Agora abra a IA nessa pasta (<code>cd anki-ia</code> e <code>claude</code>), com o Anki aberto, e experimente:</p><pre class="txt"><button class="cp" type="button">Copiar</button>Liste meus baralhos e quantos cards cada um tem.</pre><pre class="txt"><button class="cp" type="button">Copiar</button>Crie 10 cards do tipo básico no baralho 'Teste' sobre [assunto]. Pergunta curta na frente, resposta objetiva atrás, e adicione a tag 'ia'. Mostre 3 antes de criar todos.</pre>
+
+<h2>Cuidados com o conteúdo</h2>
+<ul class="l">
+<li><b>Confira os cards.</b> A IA pode errar doses, valores e critérios. Para estudo de medicina, valide na fonte.</li>
+<li>Peça para a IA <b>citar a fonte</b> no campo "Extra" do card. Fica mais fácil conferir depois.</li>
+<li>Um cartão deve cobrar <b>uma</b> ideia. Peça "um conceito por card".</li>
+</ul>
+
+<h2>Deixe seu Anki bonito (estético)</h2>
+<p>A aparência de cada tipo de card fica em <b>Cartões → Estilo</b> (o CSS). Você pode pedir para a IA escrever esse CSS no estilo que quiser. Peça sempre para ela mostrar o resultado antes de salvar, e faça backup.</p>
+<div class="box"><b>Extensões recomendadas</b>Em breve, minha lista de complementos favoritos para deixar o Anki bonito e confortável de estudar.</div>
+
+<div class="nav2"><span></span></div>
+<footer>© Fernanda Damasceno de Souza · código por <a href="https://github.com/DamaTech00" target="_blank" rel="noopener noreferrer">Dama Tech</a><br>Conteúdo educativo. Confira sempre a documentação oficial: os comandos e as telas das ferramentas mudam com frequência.</footer>
+</main>
+<script>
+document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=b.parentElement.innerText.replace(/^Copiar\n?/,'').replace(/^Copiado!\n?/,'');navigator.clipboard.writeText(t.trim()).then(function(){b.textContent='Copiado!';setTimeout(function(){b.textContent='Copiar'},1500)})})});
+</script>
+</body>
+</html>

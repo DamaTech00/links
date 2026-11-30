@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sua IA como secretária | Prompts · Meu Locus</title>
+<meta name="description" content="Integre Google Agenda e Apple Calendário para gerenciar compromissos conversando com a IA." />
+<meta property="og:title" content="Sua IA como secretária" />
+<meta property="og:description" content="Integre Google Agenda e Apple Calendário para gerenciar compromissos conversando com a IA." />
+<meta name="theme-color" content="#100C2A" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="../../favicon.svg?v=3" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../estilo.css" />
+</head>
+<body>
+<main class="wrap">
+<div class="top"><span class="marca"><i>meu</i> locus</span><span></span></div>
+<div class="hero"><div class="avatar" role="img" aria-label="Fernanda"></div></div><p class="eyebrow" style="margin-top:18px">Meu Locus · Prompts</p><h1>Sua IA como <i>secretária</i></h1><p class="lead">Peça por conversa: "o que tenho amanhã?", "marque a reunião na quinta às 15h", "onde tenho um buraco de 2 horas esta semana?".</p>
+<div class="box aviso"><b>Regra de segurança número 1</b>Leitura é seguro. <b>Criar e apagar eventos</b> é onde mora o risco. Nas instruções da IA, exija que ela <b>mostre o que vai fazer e espere o seu "sim"</b> antes de criar, mudar ou apagar qualquer coisa.</div>
+
+<h2>Google Agenda</h2>
+<div class="passo"><h3><span class="n">A</span>O jeito mais fácil: conector oficial</h3>
+<p>Se você usa o Claude, entre em <b>claude.ai → Configurações → Conectores</b> e conecte o <b>Google Agenda</b> (e o Gmail e o Drive, se quiser). Entre no Claude Code com a mesma conta. Dentro dele, o comando <code>/mcp</code> mostra o que está conectado.</p>
+<p class="m">As telas e a disponibilidade dos conectores mudam. Se não aparecer, use o caminho B.</p></div>
+
+<div class="passo"><h3><span class="n">B</span>Pelo terminal: gcalcli</h3>
+<p>O <code>gcalcli</code> é um programa gratuito que lê e cria eventos do Google Agenda pelo terminal. A IA aprende a usá-lo.</p><pre><button class="cp" type="button">Copiar</button>pipx install gcalcli
+gcalcli agenda</pre>
+<p class="m">Na primeira vez, ele pede credenciais do Google (um passo único no Google Cloud Console, descrito no <a href="https://github.com/insanum/gcalcli" target="_blank" rel="noopener">guia do gcalcli</a>). Depois que a agenda aparecer no terminal, a IA pode usá-lo.</p></div>
+
+<h2>Apple Calendário (iCloud)</h2>
+<div class="passo"><h3><span class="n">A</span>No Mac: leitura e criação direta</h3>
+<p>No macOS a IA pode ler o app Calendário com o <code>icalBuddy</code>:</p><pre><button class="cp" type="button">Copiar</button>brew install ical-buddy
+icalBuddy eventsToday+7</pre>
+<p class="m">Na primeira vez, o macOS pede permissão para o Terminal acessar o Calendário. Aceite em <i>Ajustes do Sistema → Privacidade → Calendários</i>.</p></div>
+
+<div class="passo"><h3><span class="n">B</span>Em qualquer sistema: CalDAV</h3>
+<ol class="l"><li>Em <b>account.apple.com → Segurança → Senhas de app</b>, gere uma senha de app (nunca use a senha principal do seu Apple ID).</li>
+<li>Use ferramentas gratuitas que falam CalDAV, como <code>vdirsyncer</code> + <code>khal</code>, apontando para <code>https://caldav.icloud.com</code>.</li>
+<li>Guarde a senha de app num arquivo fora da pasta de trabalho. Ela pode ser revogada a qualquer momento no mesmo lugar.</li></ol></div>
+
+<div class="passo"><h3><span class="n">C</span>O atalho dos dois mundos</h3>
+<p>Se você usa Google e Apple ao mesmo tempo, o caminho mais simples costuma ser deixar <b>o Google Agenda adicionado no app Calendário</b> (Ajustes → Calendário → Contas) e gerenciar tudo por ele.</p></div>
+
+<h2>As instruções da sua secretária</h2>
+<p>Numa pasta <code>secretaria</code>, crie o arquivo <code>CLAUDE.md</code>:</p><pre class="txt"><button class="cp" type="button">Copiar</button># Você é minha secretária
+
+- Fuso horário: America/Sao_Paulo. Semana começa na segunda.
+- Para LER a agenda, pode agir direto.
+- Para CRIAR, MUDAR ou APAGAR eventos: mostre o que vai fazer (título, dia, hora, duração, agenda) e espere eu dizer 'sim'.
+- Se houver conflito de horário, avise antes de marcar.
+- Nunca apague eventos recorrentes inteiros sem eu pedir de forma explícita.
+- Ao falar de datas, sempre escreva o dia da semana junto (ex.: quinta, 12/12).</pre>
+<h2>Pedidos para testar</h2><pre class="txt"><button class="cp" type="button">Copiar</button>Resuma minha semana: o que tenho cada dia e onde estão os horários livres com mais de 2 horas.</pre><pre class="txt"><button class="cp" type="button">Copiar</button>Marque 'Revisão do manuscrito' na quinta às 15h por 1 hora. Mostre antes de criar.</pre><pre class="txt"><button class="cp" type="button">Copiar</button>Veja se alguma semana do próximo mês está sobrecarregada e me sugira o que mover.</pre>
+<p class="m">Tudo isso funciona igual no Claude Code, no Codex e em outras IAs com acesso ao terminal. O que muda é só o programa que você abre.</p>
+
+<div class="nav2"><span></span></div>
+<footer>© Fernanda Damasceno de Souza · código por <a href="https://github.com/DamaTech00" target="_blank" rel="noopener noreferrer">Dama Tech</a><br>Conteúdo educativo. Confira sempre a documentação oficial: os comandos e as telas das ferramentas mudam com frequência.</footer>
+</main>
+<script>
+document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=b.parentElement.innerText.replace(/^Copiar\n?/,'').replace(/^Copiado!\n?/,'');navigator.clipboard.writeText(t.trim()).then(function(){b.textContent='Copiado!';setTimeout(function(){b.textContent='Copiar'},1500)})})});
+</script>
+</body>
+</html>

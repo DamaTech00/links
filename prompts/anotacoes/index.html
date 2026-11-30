@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IA para organizar suas anotações | Prompts · Meu Locus</title>
+<meta name="description" content="Integre IA com Obsidian, Notion e Google Docs para organizar notas e estudos." />
+<meta property="og:title" content="IA para organizar suas anotações" />
+<meta property="og:description" content="Integre IA com Obsidian, Notion e Google Docs para organizar notas e estudos." />
+<meta name="theme-color" content="#100C2A" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="../../favicon.svg?v=3" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../estilo.css" />
+</head>
+<body>
+<main class="wrap">
+<div class="top"><span class="marca"><i>meu</i> locus</span><span></span></div>
+<div class="hero"><div class="avatar" role="img" aria-label="Fernanda"></div></div><p class="eyebrow" style="margin-top:18px">Meu Locus · Prompts</p><h1>IA para organizar suas <i>anotações</i></h1><p class="lead">Notas espalhadas em três aplicativos viram um acervo organizado, com links entre os assuntos e resumos prontos.</p>
+<div class="box"><b>Pré-requisito</b>IA instalada no computador (<a href="../ia-expert/">guia de IA no modo expert</a>). Escolha o aplicativo que você já usa.</div>
+
+<h2>Obsidian · o mais simples</h2>
+<p>O Obsidian guarda tudo em arquivos <code>.md</code> numa pasta (o "cofre"). Como a IA trabalha com pastas, ela já enxerga tudo, sem precisar de integração.</p>
+<div class="passo"><ol class="l"><li>Descubra onde fica o seu cofre (o Obsidian mostra no seletor de cofres).</li>
+<li><b>Faça uma cópia da pasta inteira.</b></li>
+<li>No terminal: <code>cd caminho/do/cofre</code> e depois <code>claude</code>.</li></ol></div>
+<p>Crie um <code>CLAUDE.md</code> na raiz do cofre com as suas regras:</p><pre class="txt"><button class="cp" type="button">Copiar</button># Regras do meu cofre
+
+- Notas em Markdown, com título claro e links no formato [[nota]].
+- Nunca apague ou sobrescreva notas: crie uma nova ou acrescente no fim.
+- Antes de mover ou renomear mais de 10 notas, mostre a lista e espere meu OK.
+- Ao resumir, mantenha o link para a nota original.</pre><pre class="txt"><button class="cp" type="button">Copiar</button>Leia as notas da pasta Inbox. Agrupe por assunto, proponha uma estrutura de pastas e crie uma nota-índice (MOC) para cada assunto, com links para as notas. Mostre o plano antes de mover qualquer coisa.</pre>
+<div class="box aviso"><b>Pause a sincronização</b>Se você sincroniza o cofre (Syncthing, iCloud, Obsidian Sync), faça a cópia de segurança antes. Evite editar a mesma nota no celular e pela IA ao mesmo tempo.</div>
+
+<h2>Notion</h2>
+<div class="passo"><p>O Notion tem conexão oficial com IAs (MCP). No Claude Code:</p><pre><button class="cp" type="button">Copiar</button>claude mcp add --transport http notion https://mcp.notion.com/mcp</pre>
+<p>Abra o <code>claude</code>, digite <code>/mcp</code>, escolha <b>notion</b> e faça o login na sua conta. A IA passa a poder buscar, ler e criar páginas.</p>
+<p class="m">Dica: conecte e teste primeiro com um espaço de trabalho de teste. Peça sempre "mostre antes de alterar".</p></div>
+<pre class="txt"><button class="cp" type="button">Copiar</button>Busque no Notion todas as páginas com a tag 'aula' e crie uma página-resumo com os temas, links para as páginas originais e uma lista do que está incompleto.</pre>
+
+<h2>Google Docs</h2>
+<div class="passo"><h3><span class="n">A</span>Conector do Google Drive</h3>
+<p>No <b>claude.ai → Configurações → Conectores</b>, conecte o Google Drive. A IA passa a buscar e ler seus documentos.</p></div>
+<div class="passo"><h3><span class="n">B</span>Exportar para Markdown</h3>
+<p>No Google Docs: <b>Arquivo → Download → Markdown (.md)</b>. Coloque os arquivos na pasta de trabalho (ou no cofre do Obsidian) e peça a organização como acima. Mais simples e sem permissões.</p></div>
+
+<h2>Prompts úteis</h2><pre class="txt"><button class="cp" type="button">Copiar</button>Encontre notas duplicadas ou muito parecidas e proponha uma fusão. Não apague nada.</pre><pre class="txt"><button class="cp" type="button">Copiar</button>Transforme as notas soltas desta pasta em uma nota de estudo com: resumo em 5 linhas, pontos-chave, dúvidas em aberto e links relacionados.</pre><pre class="txt"><button class="cp" type="button">Copiar</button>Liste todas as tarefas e prazos que aparecem nas minhas notas desta semana, com o link da nota de origem.</pre>
+<h2>Cuidados</h2>
+<ul class="l"><li>Notas podem ter dados sensíveis (pacientes, senhas). Tire isso do que for para a IA.</li>
+<li>Resumos feitos por IA perdem nuances. Mantenha sempre o link para a nota original.</li></ul>
+
+<div class="nav2"><span></span></div>
+<footer>© Fernanda Damasceno de Souza · código por <a href="https://github.com/DamaTech00" target="_blank" rel="noopener noreferrer">Dama Tech</a><br>Conteúdo educativo. Confira sempre a documentação oficial: os comandos e as telas das ferramentas mudam com frequência.</footer>
+</main>
+<script>
+document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=b.parentElement.innerText.replace(/^Copiar\n?/,'').replace(/^Copiado!\n?/,'');navigator.clipboard.writeText(t.trim()).then(function(){b.textContent='Copiado!';setTimeout(function(){b.textContent='Copiar'},1500)})})});
+</script>
+</body>
+</html>

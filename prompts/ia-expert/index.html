@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Como usar IA no modo expert | Prompts · Meu Locus</title>
+<meta name="description" content="Instale o Claude Code ou o Codex no seu computador, passo a passo e sem jargão." />
+<meta property="og:title" content="Como usar IA no modo expert" />
+<meta property="og:description" content="Instale o Claude Code ou o Codex no seu computador, passo a passo e sem jargão." />
+<meta name="theme-color" content="#100C2A" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="../../favicon.svg?v=3" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../estilo.css" />
+</head>
+<body>
+<main class="wrap">
+<div class="top"><span class="marca"><i>meu</i> locus</span><span></span></div>
+<div class="hero"><div class="avatar" role="img" aria-label="Fernanda"></div></div><p class="eyebrow" style="margin-top:18px">Meu Locus · Prompts</p><h1>Como usar IA no <i>modo expert</i></h1><p class="lead">IA de chat só conversa. A IA "expert" trabalha dentro do seu computador: lê suas pastas, cria e edita arquivos e roda tarefas, sempre pedindo a sua permissão.</p>
+<div class="box"><b>Qual a diferença?</b>No chat do navegador, você copia e cola. No modo expert (<code>Claude Code</code> da Anthropic, <code>Codex</code> da OpenAI), você abre uma pasta, conversa, e a IA mexe nos arquivos dela. Dá para organizar 300 PDFs, renomear tudo, montar planilhas, programar e muito mais.</div>
+
+<h2>O que você precisa</h2>
+<ul class="l"><li>Um computador com Windows, macOS ou Linux.</li>
+<li>Uma conta: <b>Claude</b> (plano Pro ou Max) para o Claude Code, ou <b>ChatGPT</b> (plano Plus ou Pro) para o Codex. Também funciona com chave de API (cobrança por uso).</li>
+<li>Internet e 15 minutos.</li></ul>
+
+<h2>Passo 1 · Abra o terminal</h2>
+<p class="m">O terminal é uma janela onde você digita comandos. Parece assustador, mas você só vai copiar e colar.</p>
+<details class="os"><summary>Windows</summary><div><p>Aperte a tecla Windows, digite <code>PowerShell</code> e abra o <b>Windows PowerShell</b>.</p></div></details>
+<details class="os"><summary>macOS</summary><div><p>Aperte <code>Cmd + Espaço</code>, digite <code>Terminal</code> e abra.</p></div></details>
+<details class="os"><summary>Linux</summary><div><p>Aperte <code>Ctrl + Alt + T</code> ou procure por "Terminal".</p></div></details>
+
+<h2>Passo 2 · Instale (escolha um)</h2>
+<div class="passo"><h3><span class="n">A</span>Claude Code</h3>
+<details class="os" open><summary>Windows (PowerShell)</summary><div><pre><button class="cp" type="button">Copiar</button>irm https://claude.ai/install.ps1 | iex</pre></div></details>
+<details class="os"><summary>macOS e Linux</summary><div><pre><button class="cp" type="button">Copiar</button>curl -fsSL https://claude.ai/install.sh | bash</pre></div></details>
+<p class="m">Feche e abra o terminal de novo e confira se instalou:</p><pre><button class="cp" type="button">Copiar</button>claude --version</pre>
+<p class="m">Alternativa para quem já tem o Node.js instalado:</p><pre><button class="cp" type="button">Copiar</button>npm install -g @anthropic-ai/claude-code</pre></div>
+
+<div class="passo"><h3><span class="n">B</span>Codex (OpenAI)</h3>
+<p class="m">Precisa do <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a> (baixe a versão LTS e instale como qualquer programa). Depois:</p><pre><button class="cp" type="button">Copiar</button>npm install -g @openai/codex
+codex --version</pre></div>
+
+<div class="box"><b>Qual escolher?</b>Qualquer um serve para começar. Use o que combina com a assinatura que você já tem. Os guias seguintes mostram o Claude Code, e quase tudo funciona do mesmo jeito no Codex.</div>
+
+<h2>Passo 3 · Crie uma pasta de trabalho e abra a IA</h2>
+<p>A IA enxerga a pasta onde você a abriu. Por isso, crie uma pasta só para o assunto (por exemplo, <code>meu-curriculo</code>) e nunca abra a IA na pasta pessoal inteira.</p><pre><button class="cp" type="button">Copiar</button>mkdir meu-teste
+cd meu-teste
+claude</pre>
+<p class="m">Na primeira vez, ele abre o navegador para você entrar na sua conta. Depois é só conversar. Para o Codex, troque <code>claude</code> por <code>codex</code>.</p>
+
+<h2>Passo 4 · Seu primeiro pedido</h2><pre class="txt"><button class="cp" type="button">Copiar</button>Crie um arquivo chamado ola.md com um resumo de 5 linhas sobre o que você consegue fazer nesta pasta. Depois me mostre o que fez.</pre>
+<p class="m">Ele vai pedir permissão antes de criar o arquivo. Leia, aprove, e confira que o arquivo apareceu na pasta.</p>
+
+<h2>Regras de segurança (leia mesmo)</h2>
+<ul class="l">
+<li><b>Leia o que ele pede para executar.</b> Se não entendeu um comando, pergunte "o que isso faz?" antes de aprovar.</li>
+<li><b>Faça cópia (backup)</b> do que for importante antes de pedir mudanças em massa.</li>
+<li><b>Não cole senhas</b> nem deixe chaves e documentos sensíveis dentro da pasta de trabalho.</li>
+<li><b>Dados de pacientes:</b> nunca identificáveis, nunca na nuvem.</li>
+<li>A IA erra. Em tudo que importa (datas, números, citações), confira.</li>
+</ul>
+
+<h2>Quer isolar a IA do resto do computador?</h2>
+<a class="card" href="docker.html"><span class="num">🐳</span><span><div class="t">Sub-página · IA com Docker (para leigos)</div><div class="s">Rode a IA dentro de uma "caixa" fechada, ou monte uma IA local e gratuita.</div></span><span class="go">→</span></a>
+
+<div class="nav2"><span></span></div>
+<footer>© Fernanda Damasceno de Souza · código por <a href="https://github.com/DamaTech00" target="_blank" rel="noopener noreferrer">Dama Tech</a><br>Conteúdo educativo. Confira sempre a documentação oficial: os comandos e as telas das ferramentas mudam com frequência.</footer>
+</main>
+<script>
+document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=b.parentElement.innerText.replace(/^Copiar\n?/,'').replace(/^Copiado!\n?/,'');navigator.clipboard.writeText(t.trim()).then(function(){b.textContent='Copiado!';setTimeout(function(){b.textContent='Copiar'},1500)})})});
+</script>
+</body>
+</html>
