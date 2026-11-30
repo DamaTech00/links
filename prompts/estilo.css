@@ -60,3 +60,22 @@ footer{margin-top:40px;font-size:.74rem;color:var(--dim);text-align:center}
 footer a{color:var(--lilac);text-decoration:none;font-weight:600}
 .hero{text-align:center;margin-bottom:8px}
 @media (max-width:420px){h1{font-size:1.65rem}}
+/* seletores */
+.sel{position:sticky;top:0;z-index:20;margin:0 -6px 22px;padding:10px 10px 12px;background:rgba(16,12,42,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;gap:8px}
+.sel .grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sel .lab{font-size:.64rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);flex:0 0 78px}
+.sel button{font:600 .8rem "Inter",sans-serif;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;transition:all .12s}
+.sel button:hover{border-color:var(--lilac);color:var(--ink)}
+.sel button[aria-pressed="true"]{color:#100C2A;background:linear-gradient(135deg,var(--lilac),var(--violet));border-color:transparent}
+.sel .hint{font-size:.72rem;color:var(--dim)}
+body[data-tool="claude"] [data-t]:not([data-t~="claude"]),
+body[data-tool="codex"] [data-t]:not([data-t~="codex"]),
+body[data-os="win"] [data-o]:not([data-o~="win"]),
+body[data-os="mac"] [data-o]:not([data-o~="mac"]),
+body[data-os="linux"] [data-o]:not([data-o~="linux"]){display:none!important}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.cmp>div{border:1px solid var(--line);border-radius:14px;padding:4px 14px 10px;background:var(--card)}
+.cmp .ok{border-color:rgba(120,220,160,.45)}
+.cmp .ok h3{color:#9be8bd}
+.cmp .no h3{color:#ffb98a}
+@media (max-width:560px){.cmp{grid-template-columns:1fr}.sel .lab{flex-basis:100%}}

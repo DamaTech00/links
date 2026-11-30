@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Sua IA como secretária | Prompts · Meu Locus</title>
+<title>Sua IA como secretária | Meu Locus</title>
 <meta name="description" content="Integre Google Agenda e Apple Calendário para gerenciar compromissos conversando com a IA." />
 <meta property="og:title" content="Sua IA como secretária" />
 <meta property="og:description" content="Integre Google Agenda e Apple Calendário para gerenciar compromissos conversando com a IA." />
@@ -15,53 +15,68 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../estilo.css" />
 </head>
-<body>
+<body data-tool="claude" data-os="win">
 <main class="wrap">
 <div class="top"><span class="marca"><i>meu</i> locus</span><span></span></div>
 <div class="hero"><div class="avatar" role="img" aria-label="Fernanda"></div></div><p class="eyebrow" style="margin-top:18px">Meu Locus · Prompts</p><h1>Sua IA como <i>secretária</i></h1><p class="lead">Peça por conversa: "o que tenho amanhã?", "marque a reunião na quinta às 15h", "onde tenho um buraco de 2 horas esta semana?".</p>
+<div class="sel" id="sel" role="group" aria-label="Personalize o guia">
+<div class="grp" data-g="tool"><span class="lab">Sua IA</span><button type="button" data-v="claude">Claude / Claude Code</button><button type="button" data-v="codex">ChatGPT / Codex</button></div>
+<div class="grp" data-g="os"><span class="lab">Seu sistema</span><button type="button" data-v="win">Windows</button><button type="button" data-v="mac">macOS</button><button type="button" data-v="linux">Linux</button></div>
+<span class="hint">O guia se adapta à sua escolha e ela vale para as outras páginas.</span></div>
+
 <div class="box aviso"><b>Regra de segurança número 1</b>Leitura é seguro. <b>Criar e apagar eventos</b> é onde mora o risco. Nas instruções da IA, exija que ela <b>mostre o que vai fazer e espere o seu "sim"</b> antes de criar, mudar ou apagar qualquer coisa.</div>
+<p class="m">Você precisa do <span data-t="claude">Claude Code</span><span data-t="codex">Codex</span> instalado (<a href="../ia-expert/">guia de IA no modo expert</a>).</p>
 
 <h2>Google Agenda</h2>
-<div class="passo"><h3><span class="n">A</span>O jeito mais fácil: conector oficial</h3>
-<p>Se você usa o Claude, entre em <b>claude.ai → Configurações → Conectores</b> e conecte o <b>Google Agenda</b> (e o Gmail e o Drive, se quiser). Entre no Claude Code com a mesma conta. Dentro dele, o comando <code>/mcp</code> mostra o que está conectado.</p>
+<div class="passo" data-t="claude"><h3><span class="n">A</span>O jeito mais fácil: conector oficial</h3>
+<p>Em <b>claude.ai → Configurações → Conectores</b>, conecte o <b>Google Agenda</b> (e o Gmail e o Drive, se quiser). Entre no Claude Code com a mesma conta. Dentro dele, o comando <code>/mcp</code> mostra o que está conectado.</p>
 <p class="m">As telas e a disponibilidade dos conectores mudam. Se não aparecer, use o caminho B.</p></div>
 
-<div class="passo"><h3><span class="n">B</span>Pelo terminal: gcalcli</h3>
-<p>O <code>gcalcli</code> é um programa gratuito que lê e cria eventos do Google Agenda pelo terminal. A IA aprende a usá-lo.</p><pre><button class="cp" type="button">Copiar</button>pipx install gcalcli
+<div class="passo" data-t="codex"><h3><span class="n">A</span>No Codex: use o gcalcli</h3>
+<p>O Codex não usa os conectores do Claude. O caminho mais direto é o <code>gcalcli</code>, um programa gratuito que o Codex aprende a usar (veja abaixo).</p></div>
+
+<div class="passo"><h3><span class="n" data-t="claude">B</span><span class="n" data-t="codex">B</span>Pelo terminal: gcalcli (funciona nas duas IAs)</h3>
+<p>O <code>gcalcli</code> lê e cria eventos do Google Agenda pelo terminal. A IA usa o programa por você.</p><pre data-o="win"><button class="cp" type="button">Copiar</button>pip install gcalcli
+gcalcli agenda</pre><pre data-o="mac linux"><button class="cp" type="button">Copiar</button>pipx install gcalcli
 gcalcli agenda</pre>
 <p class="m">Na primeira vez, ele pede credenciais do Google (um passo único no Google Cloud Console, descrito no <a href="https://github.com/insanum/gcalcli" target="_blank" rel="noopener">guia do gcalcli</a>). Depois que a agenda aparecer no terminal, a IA pode usá-lo.</p></div>
 
 <h2>Apple Calendário (iCloud)</h2>
-<div class="passo"><h3><span class="n">A</span>No Mac: leitura e criação direta</h3>
-<p>No macOS a IA pode ler o app Calendário com o <code>icalBuddy</code>:</p><pre><button class="cp" type="button">Copiar</button>brew install ical-buddy
+<div class="passo" data-o="mac"><h3><span class="n">A</span>No Mac: leitura direta</h3>
+<p>No macOS a IA lê o app Calendário com o <code>icalBuddy</code>:</p><pre><button class="cp" type="button">Copiar</button>brew install ical-buddy
 icalBuddy eventsToday+7</pre>
 <p class="m">Na primeira vez, o macOS pede permissão para o Terminal acessar o Calendário. Aceite em <i>Ajustes do Sistema → Privacidade → Calendários</i>.</p></div>
 
-<div class="passo"><h3><span class="n">B</span>Em qualquer sistema: CalDAV</h3>
+<div class="passo"><h3><span class="n" data-o="mac">B</span><span class="n" data-o="win linux">A</span>Em qualquer sistema: CalDAV</h3>
 <ol class="l"><li>Em <b>account.apple.com → Segurança → Senhas de app</b>, gere uma senha de app (nunca use a senha principal do seu Apple ID).</li>
 <li>Use ferramentas gratuitas que falam CalDAV, como <code>vdirsyncer</code> + <code>khal</code>, apontando para <code>https://caldav.icloud.com</code>.</li>
 <li>Guarde a senha de app num arquivo fora da pasta de trabalho. Ela pode ser revogada a qualquer momento no mesmo lugar.</li></ol></div>
 
-<div class="passo"><h3><span class="n">C</span>O atalho dos dois mundos</h3>
+<div class="passo"><h3><span class="n">+</span>O atalho dos dois mundos</h3>
 <p>Se você usa Google e Apple ao mesmo tempo, o caminho mais simples costuma ser deixar <b>o Google Agenda adicionado no app Calendário</b> (Ajustes → Calendário → Contas) e gerenciar tudo por ele.</p></div>
 
 <h2>As instruções da sua secretária</h2>
-<p>Numa pasta <code>secretaria</code>, crie o arquivo <code>CLAUDE.md</code>:</p><pre class="txt"><button class="cp" type="button">Copiar</button># Você é minha secretária
+<p>Numa pasta <code>secretaria</code>, crie o arquivo <span data-t="claude"><code>CLAUDE.md</code></span><span data-t="codex"><code>AGENTS.md</code></span>:</p><pre class="txt"><button class="cp" type="button">Copiar</button># Você é minha secretária
 
 - Fuso horário: America/Sao_Paulo. Semana começa na segunda.
 - Para LER a agenda, pode agir direto.
 - Para CRIAR, MUDAR ou APAGAR eventos: mostre o que vai fazer (título, dia, hora, duração, agenda) e espere eu dizer 'sim'.
 - Se houver conflito de horário, avise antes de marcar.
 - Nunca apague eventos recorrentes inteiros sem eu pedir de forma explícita.
-- Ao falar de datas, sempre escreva o dia da semana junto (ex.: quinta, 12/12).</pre>
+- Ao falar de datas, sempre escreva o dia da semana junto (ex.: quinta, 12/12).</pre><p>Abra a IA nessa pasta:</p><pre data-t="claude"><button class="cp" type="button">Copiar</button>cd secretaria
+claude</pre><pre data-t="codex"><button class="cp" type="button">Copiar</button>cd secretaria
+codex</pre>
 <h2>Pedidos para testar</h2><pre class="txt"><button class="cp" type="button">Copiar</button>Resuma minha semana: o que tenho cada dia e onde estão os horários livres com mais de 2 horas.</pre><pre class="txt"><button class="cp" type="button">Copiar</button>Marque 'Revisão do manuscrito' na quinta às 15h por 1 hora. Mostre antes de criar.</pre><pre class="txt"><button class="cp" type="button">Copiar</button>Veja se alguma semana do próximo mês está sobrecarregada e me sugira o que mover.</pre>
-<p class="m">Tudo isso funciona igual no Claude Code, no Codex e em outras IAs com acesso ao terminal. O que muda é só o programa que você abre.</p>
-
-<div class="nav2"><span></span></div>
 <footer>© Fernanda Damasceno de Souza · código por <a href="https://github.com/DamaTech00" target="_blank" rel="noopener noreferrer">Dama Tech</a><br>Conteúdo educativo. Confira sempre a documentação oficial: os comandos e as telas das ferramentas mudam com frequência.</footer>
 </main>
 <script>
-document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=b.parentElement.innerText.replace(/^Copiar\n?/,'').replace(/^Copiado!\n?/,'');navigator.clipboard.writeText(t.trim()).then(function(){b.textContent='Copiado!';setTimeout(function(){b.textContent='Copiar'},1500)})})});
+(function(){var b=document.body,S={tool:'claude',os:'win'};
+try{var u=navigator.userAgent;S.os=/Mac/i.test(u)&&!/iPhone|iPad/.test(u)?'mac':/Linux|X11/i.test(u)&&!/Android/.test(u)?'linux':'win';
+S.tool=localStorage.getItem('ml_tool')||S.tool;S.os=localStorage.getItem('ml_os')||S.os}catch(e){}
+function ap(){b.dataset.tool=S.tool;b.dataset.os=S.os;document.querySelectorAll('#sel button').forEach(function(x){var g=x.parentElement.dataset.g;x.setAttribute('aria-pressed',String(S[g]===x.dataset.v))})}
+document.querySelectorAll('#sel button').forEach(function(x){x.addEventListener('click',function(){var g=x.parentElement.dataset.g;S[g]=x.dataset.v;try{localStorage.setItem('ml_'+g,S[g])}catch(e){}ap()})});ap();
+document.querySelectorAll('.cp').forEach(function(x){x.addEventListener('click',function(){var t=x.parentElement.innerText.replace(/^(Copiar|Copiado!)\n?/,'');navigator.clipboard.writeText(t.trim()).then(function(){x.textContent='Copiado!';setTimeout(function(){x.textContent='Copiar'},1500)})})});
+})();
 </script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>IA na pesquisa: uso ético | Prompts · Meu Locus</title>
+<title>IA na pesquisa: uso ético | Meu Locus</title>
 <meta name="description" content="Princípios e modelo de declaração para usar IA na pesquisa científica com transparência. Gratuito." />
 <meta property="og:title" content="IA na pesquisa: uso ético" />
 <meta property="og:description" content="Princípios e modelo de declaração para usar IA na pesquisa científica com transparência. Gratuito." />
@@ -15,10 +15,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../estilo.css" />
 </head>
-<body>
+<body data-tool="claude" data-os="win">
 <main class="wrap">
 <div class="top"><span class="marca"><i>meu</i> locus</span><span></span></div>
 <div class="hero"><div class="avatar" role="img" aria-label="Fernanda"></div></div><p class="eyebrow" style="margin-top:18px">Meu Locus · Prompts</p><h1>IA na pesquisa: <i>uso ético</i></h1><p class="lead">Material gratuito, sem cadastro e sem cobrança, para quem quer usar IA na pesquisa científica com transparência e segurança.</p>
+
+
 <div class="passo" style="text-align:center"><h3>PDF · Declaração Ética de IA na Pesquisa</h3>
 <p class="m">O documento completo estará aqui, para baixar de graça.</p>
 <span class="btn soon">PDF em breve</span></div>
@@ -37,11 +39,16 @@
 Utilizamos [nome da ferramenta e versão, ex.: Claude (Anthropic), modelo X] em [mês/ano] para [finalidade: revisão de linguagem, apoio à busca de referências, organização de dados, etc.]. A ferramenta não foi utilizada para [gerar resultados, interpretar achados, escrever conclusões]. Todo o conteúdo foi revisado, verificado e é de responsabilidade integral dos autores. Nenhum dado identificável de participantes foi inserido na ferramenta.</pre>
 <div class="box"><b>Confira a política da revista</b>Cada periódico tem regras próprias sobre IA. Leia as instruções aos autores antes de submeter.</div>
 
-<div class="nav2"><span></span></div>
 <footer>© Fernanda Damasceno de Souza · código por <a href="https://github.com/DamaTech00" target="_blank" rel="noopener noreferrer">Dama Tech</a><br>Conteúdo educativo. Confira sempre a documentação oficial: os comandos e as telas das ferramentas mudam com frequência.</footer>
 </main>
 <script>
-document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=b.parentElement.innerText.replace(/^Copiar\n?/,'').replace(/^Copiado!\n?/,'');navigator.clipboard.writeText(t.trim()).then(function(){b.textContent='Copiado!';setTimeout(function(){b.textContent='Copiar'},1500)})})});
+(function(){var b=document.body,S={tool:'claude',os:'win'};
+try{var u=navigator.userAgent;S.os=/Mac/i.test(u)&&!/iPhone|iPad/.test(u)?'mac':/Linux|X11/i.test(u)&&!/Android/.test(u)?'linux':'win';
+S.tool=localStorage.getItem('ml_tool')||S.tool;S.os=localStorage.getItem('ml_os')||S.os}catch(e){}
+function ap(){b.dataset.tool=S.tool;b.dataset.os=S.os;document.querySelectorAll('#sel button').forEach(function(x){var g=x.parentElement.dataset.g;x.setAttribute('aria-pressed',String(S[g]===x.dataset.v))})}
+document.querySelectorAll('#sel button').forEach(function(x){x.addEventListener('click',function(){var g=x.parentElement.dataset.g;S[g]=x.dataset.v;try{localStorage.setItem('ml_'+g,S[g])}catch(e){}ap()})});ap();
+document.querySelectorAll('.cp').forEach(function(x){x.addEventListener('click',function(){var t=x.parentElement.innerText.replace(/^(Copiar|Copiado!)\n?/,'');navigator.clipboard.writeText(t.trim()).then(function(){x.textContent='Copiado!';setTimeout(function(){x.textContent='Copiar'},1500)})})});
+})();
 </script>
 </body>
 </html>

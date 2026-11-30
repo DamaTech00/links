@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Como usar IA no modo expert | Prompts · Meu Locus</title>
-<meta name="description" content="Instale o Claude Code ou o Codex no seu computador, passo a passo e sem jargão." />
+<title>Como usar IA no modo expert | Meu Locus</title>
+<meta name="description" content="Instale Claude Code ou Codex com segurança, direto ou dentro de uma caixa Docker, passo a passo." />
 <meta property="og:title" content="Como usar IA no modo expert" />
-<meta property="og:description" content="Instale o Claude Code ou o Codex no seu computador, passo a passo e sem jargão." />
+<meta property="og:description" content="Instale Claude Code ou Codex com segurança, direto ou dentro de uma caixa Docker, passo a passo." />
 <meta name="theme-color" content="#100C2A" />
 <meta name="robots" content="noindex, nofollow" />
 <link rel="icon" href="../../favicon.svg?v=3" type="image/svg+xml" />
@@ -15,44 +15,110 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../estilo.css" />
 </head>
-<body>
+<body data-tool="claude" data-os="win">
 <main class="wrap">
 <div class="top"><span class="marca"><i>meu</i> locus</span><span></span></div>
-<div class="hero"><div class="avatar" role="img" aria-label="Fernanda"></div></div><p class="eyebrow" style="margin-top:18px">Meu Locus · Prompts</p><h1>Como usar IA no <i>modo expert</i></h1><p class="lead">IA de chat só conversa. A IA "expert" trabalha dentro do seu computador: lê suas pastas, cria e edita arquivos e roda tarefas, sempre pedindo a sua permissão.</p>
-<div class="box"><b>Qual a diferença?</b>No chat do navegador, você copia e cola. No modo expert (<code>Claude Code</code> da Anthropic, <code>Codex</code> da OpenAI), você abre uma pasta, conversa, e a IA mexe nos arquivos dela. Dá para organizar 300 PDFs, renomear tudo, montar planilhas, programar e muito mais.</div>
+<div class="hero"><div class="avatar" role="img" aria-label="Fernanda"></div></div><p class="eyebrow" style="margin-top:18px">Meu Locus · Prompts</p><h1>Como usar IA no <i>modo expert</i></h1><p class="lead">IA de chat só conversa. A IA "expert" trabalha dentro do seu computador: lê suas pastas, cria e edita arquivos e roda tarefas, sempre pedindo a sua permissão. Aqui você instala e usa com segurança, com o <b>Claude Code</b> ou com o <b>Codex</b>.</p>
+<div class="sel" id="sel" role="group" aria-label="Personalize o guia">
+<div class="grp" data-g="tool"><span class="lab">Sua IA</span><button type="button" data-v="claude">Claude / Claude Code</button><button type="button" data-v="codex">ChatGPT / Codex</button></div>
+<div class="grp" data-g="os"><span class="lab">Seu sistema</span><button type="button" data-v="win">Windows</button><button type="button" data-v="mac">macOS</button><button type="button" data-v="linux">Linux</button></div>
+<span class="hint">O guia se adapta à sua escolha e ela vale para as outras páginas.</span></div>
+
+<div class="box"><b>Qual a diferença?</b>No chat do navegador, você copia e cola. No modo expert (<code>Claude Code</code>, da Anthropic, ou <code>Codex</code>, da OpenAI), você abre uma pasta, conversa, e a IA mexe nos arquivos dela. Dá para organizar 300 PDFs, renomear tudo, montar planilhas, programar e muito mais.</div>
 
 <h2>O que você precisa</h2>
-<ul class="l"><li>Um computador com Windows, macOS ou Linux.</li>
-<li>Uma conta: <b>Claude</b> (plano Pro ou Max) para o Claude Code, ou <b>ChatGPT</b> (plano Plus ou Pro) para o Codex. Também funciona com chave de API (cobrança por uso).</li>
-<li>Internet e 15 minutos.</li></ul>
+<ul class="l"><li>Um computador com Windows, macOS ou Linux (escolha acima).</li>
+<li>Uma conta: <span data-t="claude"><b>Claude</b> (plano Pro ou Max)</span><span data-t="codex"><b>ChatGPT</b> (plano Plus ou Pro)</span> ou uma chave de API (cobrança por uso).</li>
+<li>Internet e 20 minutos.</li></ul>
 
-<h2>Passo 1 · Abra o terminal</h2>
+<h2>Primeiro: o que a IA consegue enxergar?</h2>
+<p>Esta é a pergunta de segurança mais importante. A resposta muda conforme <b>onde</b> você instala:</p>
+<div class="cmp">
+<div class="ok"><h3>Dentro do Docker (recomendado)</h3><p class="m">A IA vive numa "caixa fechada". Só enxerga a <b>única pasta</b> que você liberar. Documentos, Downloads, fotos e o resto do computador ficam invisíveis.</p></div>
+<div class="no"><h3>Instalação direta</h3><p class="m">A IA roda como você. Ela tem o mesmo alcance que você, mas só mexe na pasta onde você a abriu e pede permissão antes de agir. Exige mais atenção.</p></div></div>
+<div class="box"><b>Minha recomendação para quem está começando</b>Use o <a href="#docker">caminho com Docker</a>. Se preferir o mais simples, vá para a <a href="#direto">instalação direta</a> e siga as regras de segurança do final.</div>
+
+<h2 id="docker">Caminho A · Dentro de uma caixa (Docker)</h2>
+<p class="m">Docker é uma "caixa fechada" dentro do seu computador. O que roda lá dentro não bagunça o resto, e dá para apagar tudo sem deixar rastro.</p>
+
+<div class="passo"><h3><span class="n">1</span>Instale o Docker</h3>
+<div data-o="linux"><p>Siga o guia oficial da sua distribuição: <a href="https://docs.docker.com/engine/install/" target="_blank" rel="noopener">docs.docker.com/engine/install</a>.</p></div><div data-o="win mac"><p>Baixe o <b>Docker Desktop</b> em <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener">docker.com/products/docker-desktop</a>, instale e abra. </p></div><div data-o="win"><p class="m">No Windows, aceite a instalação do WSL 2 se o Docker pedir, e reinicie o computador.</p></div>
+<p class="m">Abra o terminal (veja o <a href="#direto">passo 1 do caminho direto</a>) e confira:</p><pre><button class="cp" type="button">Copiar</button>docker --version</pre></div>
+
+<div class="passo"><h3><span class="n">2</span>Escolha UMA pasta para liberar</h3>
+<p>Crie uma pasta só para o assunto (por exemplo, <code>meu-teste</code>) e entre nela pelo terminal. <b>Nunca</b> libere a pasta pessoal inteira.</p><pre data-o="win"><button class="cp" type="button">Copiar</button>mkdir meu-teste
+cd meu-teste</pre><pre data-o="mac linux"><button class="cp" type="button">Copiar</button>mkdir meu-teste
+cd meu-teste</pre></div>
+
+<div class="passo"><h3><span class="n">3</span>Abra a caixa</h3>
+<p class="m">Este comando cria a caixa e libera só a pasta atual (ela aparece lá dentro como <code>/trabalho</code>):</p><pre data-t="claude" data-o="win"><button class="cp" type="button">Copiar</button>docker run -it --rm -v "${PWD}":/trabalho -v claude-config:/root/.claude -w /trabalho node:22 bash</pre><pre data-t="claude" data-o="mac linux"><button class="cp" type="button">Copiar</button>docker run -it --rm -v "$PWD":/trabalho -v claude-config:/root/.claude -w /trabalho node:22 bash</pre><pre data-t="codex" data-o="win"><button class="cp" type="button">Copiar</button>docker run -it --rm -p 1455:1455 -v "${PWD}":/trabalho -v codex-config:/root/.codex -w /trabalho node:22 bash</pre><pre data-t="codex" data-o="mac linux"><button class="cp" type="button">Copiar</button>docker run -it --rm -p 1455:1455 -v "$PWD":/trabalho -v codex-config:/root/.codex -w /trabalho node:22 bash</pre>
+<p class="m">Você entra na caixa. O que muda é só o começo da linha do terminal. Lá dentro, instale e abra:</p><pre data-t="claude"><button class="cp" type="button">Copiar</button>npm install -g @anthropic-ai/claude-code
+claude</pre><pre data-t="codex"><button class="cp" type="button">Copiar</button>npm install -g @openai/codex
+codex</pre>
+<ul class="l">
+<li>A IA só enxerga a pasta liberada (<code>/trabalho</code>).</li>
+<li>O volume <span data-t="claude"><code>claude-config</code></span><span data-t="codex"><code>codex-config</code></span> guarda seu login e suas configurações. Sem ele, você teria que entrar de novo toda vez.</li>
+<li data-t="codex">O <code>-p 1455:1455</code> deixa o Codex concluir o login pelo navegador. Se não funcionar, entre com uma chave de API (<code>OPENAI_API_KEY</code>).</li>
+<li data-t="claude">No primeiro uso, o Claude Code mostra um endereço para abrir no navegador e um código para colar de volta no terminal.</li>
+<li>Para sair da caixa: <code>exit</code>. A caixa é apagada, mas seus arquivos na pasta continuam.</li></ul></div>
+
+<div class="box aviso"><b>O que o Docker protege, e o que não protege</b>
+<ul class="l" style="margin-top:6px">
+<li><b>Protege</b> o resto do seu computador: a IA não alcança o que você não montou.</li>
+<li><b>Não protege a pasta liberada.</b> A IA pode editar ou apagar tudo que está nela. Libere uma pasta só do assunto, com cópia de segurança.</li>
+<li><b>Nunca libere</b> a pasta pessoal inteira (<code>~</code> ou <code>C:\Users\...</code>) nem o <code>docker.sock</code>. Isso derruba o isolamento.</li>
+<li><b>Não protege a sua privacidade.</b> A internet continua ligada, e o que a IA ler vai para o serviço (<span data-t="claude">Anthropic</span><span data-t="codex">OpenAI</span>).</li></ul></div>
+
+<h3>Extra · IA local e gratuita (Ollama + Open WebUI)</h3>
+<p class="m">Um "ChatGPT" particular no navegador, que funciona sem internet e não envia nada para fora. Crie uma pasta e salve este arquivo nela como <code>docker-compose.yml</code>:</p><pre><button class="cp" type="button">Copiar</button>services:
+  ollama:
+    image: ollama/ollama
+    volumes:
+      - ollama:/root/.ollama
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    ports:
+      - "3000:8080"
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+    volumes:
+      - open-webui:/app/backend/data
+    depends_on:
+      - ollama
+volumes:
+  ollama:
+  open-webui:</pre>
+<p>No terminal, dentro dessa pasta:</p><pre><button class="cp" type="button">Copiar</button>docker compose up -d
+docker compose exec ollama ollama pull llama3.2</pre>
+<p>Abra <code>http://localhost:3000</code>, crie a conta local (fica só no seu computador) e escolha o modelo <code>llama3.2</code>. Para desligar: <code>docker compose down</code>.</p>
+<div class="box"><b>Seja realista</b>Modelos locais precisam de memória (8 GB de RAM é o mínimo para os pequenos) e são menos capazes que o <span data-t="claude">Claude</span><span data-t="codex">ChatGPT</span>. Servem para rascunhos e testes. A vantagem é a privacidade total.</div>
+
+<h2 id="direto">Caminho B · Instalação direta</h2>
+<div class="passo"><h3><span class="n">1</span>Abra o terminal</h3>
 <p class="m">O terminal é uma janela onde você digita comandos. Parece assustador, mas você só vai copiar e colar.</p>
-<details class="os"><summary>Windows</summary><div><p>Aperte a tecla Windows, digite <code>PowerShell</code> e abra o <b>Windows PowerShell</b>.</p></div></details>
-<details class="os"><summary>macOS</summary><div><p>Aperte <code>Cmd + Espaço</code>, digite <code>Terminal</code> e abra.</p></div></details>
-<details class="os"><summary>Linux</summary><div><p>Aperte <code>Ctrl + Alt + T</code> ou procure por "Terminal".</p></div></details>
+<div data-o="win"><p>Aperte a tecla Windows, digite <code>PowerShell</code> e abra o <b>Windows PowerShell</b>.</p></div><div data-o="mac"><p>Aperte <code>Cmd + Espaço</code>, digite <code>Terminal</code> e abra.</p></div><div data-o="linux"><p>Aperte <code>Ctrl + Alt + T</code> ou procure por "Terminal".</p></div></div>
 
-<h2>Passo 2 · Instale (escolha um)</h2>
-<div class="passo"><h3><span class="n">A</span>Claude Code</h3>
-<details class="os" open><summary>Windows (PowerShell)</summary><div><pre><button class="cp" type="button">Copiar</button>irm https://claude.ai/install.ps1 | iex</pre></div></details>
-<details class="os"><summary>macOS e Linux</summary><div><pre><button class="cp" type="button">Copiar</button>curl -fsSL https://claude.ai/install.sh | bash</pre></div></details>
-<p class="m">Feche e abra o terminal de novo e confira se instalou:</p><pre><button class="cp" type="button">Copiar</button>claude --version</pre>
-<p class="m">Alternativa para quem já tem o Node.js instalado:</p><pre><button class="cp" type="button">Copiar</button>npm install -g @anthropic-ai/claude-code</pre></div>
+<div class="passo"><h3><span class="n">2</span>Instale <span data-t="claude">Claude Code</span><span data-t="codex">Codex</span></h3>
+<div data-t="claude"><pre data-o="win"><button class="cp" type="button">Copiar</button>irm https://claude.ai/install.ps1 | iex</pre><pre data-o="mac linux"><button class="cp" type="button">Copiar</button>curl -fsSL https://claude.ai/install.sh | bash</pre>
+<p class="m">Feche e abra o terminal de novo e confira:</p><pre><button class="cp" type="button">Copiar</button>claude --version</pre>
+<p class="m" data-o="win">Se ele reclamar de Git, instale o <a href="https://git-scm.com/download/win" target="_blank" rel="noopener">Git for Windows</a> e tente de novo.</p>
+<p class="m">Alternativa, se você já tem o Node.js:</p><pre><button class="cp" type="button">Copiar</button>npm install -g @anthropic-ai/claude-code</pre></div>
+<div data-t="codex"><p class="m">Precisa do <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a> (baixe a versão LTS e instale como qualquer programa). Depois:</p><pre><button class="cp" type="button">Copiar</button>npm install -g @openai/codex
+codex --version</pre>
+<p class="m" data-o="mac">No Mac, também dá para instalar com Homebrew: <code>brew install --cask codex</code>.</p>
+<div class="box aviso" data-o="win"><b>No Windows</b>O Codex funciona melhor dentro do WSL (um Linux dentro do Windows). No PowerShell, rode <code>wsl --install</code>, reinicie, abra o "Ubuntu" no menu Iniciar e faça os passos de Linux lá. Ou use o <a href="#docker">caminho com Docker</a>, que evita isso.</div></div>
+</div>
 
-<div class="passo"><h3><span class="n">B</span>Codex (OpenAI)</h3>
-<p class="m">Precisa do <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a> (baixe a versão LTS e instale como qualquer programa). Depois:</p><pre><button class="cp" type="button">Copiar</button>npm install -g @openai/codex
-codex --version</pre></div>
-
-<div class="box"><b>Qual escolher?</b>Qualquer um serve para começar. Use o que combina com a assinatura que você já tem. Os guias seguintes mostram o Claude Code, e quase tudo funciona do mesmo jeito no Codex.</div>
-
-<h2>Passo 3 · Crie uma pasta de trabalho e abra a IA</h2>
-<p>A IA enxerga a pasta onde você a abriu. Por isso, crie uma pasta só para o assunto (por exemplo, <code>meu-curriculo</code>) e nunca abra a IA na pasta pessoal inteira.</p><pre><button class="cp" type="button">Copiar</button>mkdir meu-teste
+<div class="passo"><h3><span class="n">3</span>Crie uma pasta de trabalho e abra a IA</h3>
+<p>A IA enxerga a pasta onde você a abriu. Crie uma pasta só para o assunto e nunca abra a IA na pasta pessoal inteira.</p><pre data-t="claude"><button class="cp" type="button">Copiar</button>mkdir meu-teste
 cd meu-teste
-claude</pre>
-<p class="m">Na primeira vez, ele abre o navegador para você entrar na sua conta. Depois é só conversar. Para o Codex, troque <code>claude</code> por <code>codex</code>.</p>
+claude</pre><pre data-t="codex"><button class="cp" type="button">Copiar</button>mkdir meu-teste
+cd meu-teste
+codex</pre>
+<p class="m">Na primeira vez, ele abre o navegador para você entrar na sua conta. Depois é só conversar.</p></div>
 
-<h2>Passo 4 · Seu primeiro pedido</h2><pre class="txt"><button class="cp" type="button">Copiar</button>Crie um arquivo chamado ola.md com um resumo de 5 linhas sobre o que você consegue fazer nesta pasta. Depois me mostre o que fez.</pre>
-<p class="m">Ele vai pedir permissão antes de criar o arquivo. Leia, aprove, e confira que o arquivo apareceu na pasta.</p>
+<h2>Seu primeiro pedido</h2><pre class="txt"><button class="cp" type="button">Copiar</button>Crie um arquivo chamado ola.md com um resumo de 5 linhas sobre o que você consegue fazer nesta pasta. Depois me mostre o que fez.</pre>
+<p class="m">Ele vai pedir permissão antes de criar o arquivo. Leia, aprove e confira que o arquivo apareceu na pasta.</p>
 
 <h2>Regras de segurança (leia mesmo)</h2>
 <ul class="l">
@@ -60,17 +126,25 @@ claude</pre>
 <li><b>Faça cópia (backup)</b> do que for importante antes de pedir mudanças em massa.</li>
 <li><b>Não cole senhas</b> nem deixe chaves e documentos sensíveis dentro da pasta de trabalho.</li>
 <li><b>Dados de pacientes:</b> nunca identificáveis, nunca na nuvem.</li>
-<li>A IA erra. Em tudo que importa (datas, números, citações), confira.</li>
-</ul>
+<li>A IA erra. Em tudo que importa (datas, números, citações), confira.</li></ul>
 
-<h2>Quer isolar a IA do resto do computador?</h2>
-<a class="card" href="docker.html"><span class="num">🐳</span><span><div class="t">Sub-página · IA com Docker (para leigos)</div><div class="s">Rode a IA dentro de uma "caixa" fechada, ou monte uma IA local e gratuita.</div></span><span class="go">→</span></a>
+<h2>Comandos úteis do Docker</h2>
+<table><tr><th>O que quer fazer</th><th>Comando</th></tr>
+<tr><td>Ver o que está rodando</td><td><code>docker ps</code></td></tr>
+<tr><td>Parar a IA local</td><td><code>docker compose down</code></td></tr>
+<tr><td>Ligar de novo</td><td><code>docker compose up -d</code></td></tr>
+<tr><td>Apagar tudo, inclusive os modelos</td><td><code>docker compose down -v</code></td></tr></table>
 
-<div class="nav2"><span></span></div>
 <footer>© Fernanda Damasceno de Souza · código por <a href="https://github.com/DamaTech00" target="_blank" rel="noopener noreferrer">Dama Tech</a><br>Conteúdo educativo. Confira sempre a documentação oficial: os comandos e as telas das ferramentas mudam com frequência.</footer>
 </main>
 <script>
-document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=b.parentElement.innerText.replace(/^Copiar\n?/,'').replace(/^Copiado!\n?/,'');navigator.clipboard.writeText(t.trim()).then(function(){b.textContent='Copiado!';setTimeout(function(){b.textContent='Copiar'},1500)})})});
+(function(){var b=document.body,S={tool:'claude',os:'win'};
+try{var u=navigator.userAgent;S.os=/Mac/i.test(u)&&!/iPhone|iPad/.test(u)?'mac':/Linux|X11/i.test(u)&&!/Android/.test(u)?'linux':'win';
+S.tool=localStorage.getItem('ml_tool')||S.tool;S.os=localStorage.getItem('ml_os')||S.os}catch(e){}
+function ap(){b.dataset.tool=S.tool;b.dataset.os=S.os;document.querySelectorAll('#sel button').forEach(function(x){var g=x.parentElement.dataset.g;x.setAttribute('aria-pressed',String(S[g]===x.dataset.v))})}
+document.querySelectorAll('#sel button').forEach(function(x){x.addEventListener('click',function(){var g=x.parentElement.dataset.g;S[g]=x.dataset.v;try{localStorage.setItem('ml_'+g,S[g])}catch(e){}ap()})});ap();
+document.querySelectorAll('.cp').forEach(function(x){x.addEventListener('click',function(){var t=x.parentElement.innerText.replace(/^(Copiar|Copiado!)\n?/,'');navigator.clipboard.writeText(t.trim()).then(function(){x.textContent='Copiado!';setTimeout(function(){x.textContent='Copiar'},1500)})})});
+})();
 </script>
 </body>
 </html>

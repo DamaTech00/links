@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Organize seu currículo com IA expert | Prompts · Meu Locus</title>
+<title>Organize seu currículo com IA expert | Meu Locus</title>
 <meta name="description" content="Do monte de PDFs a um currículo organizado e conferido, com prompts prontos para copiar." />
 <meta property="og:title" content="Organize seu currículo com IA expert" />
 <meta property="og:description" content="Do monte de PDFs a um currículo organizado e conferido, com prompts prontos para copiar." />
@@ -15,11 +15,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../estilo.css" />
 </head>
-<body>
+<body data-tool="claude" data-os="win">
 <main class="wrap">
 <div class="top"><span class="marca"><i>meu</i> locus</span><span></span></div>
 <div class="hero"><div class="avatar" role="img" aria-label="Fernanda"></div></div><p class="eyebrow" style="margin-top:18px">Meu Locus · Prompts</p><h1>Organize seu <i>currículo</i> com IA expert</h1><p class="lead">Do monte de PDFs, certificados e prints a um acervo organizado, conferido e pronto para cada edital. O passo a passo do vídeo, por escrito.</p>
-<div class="box"><b>Antes de começar</b>Você precisa da IA instalada no seu computador. Se ainda não tem, faça o <a href="../ia-expert/">guia de IA no modo expert</a>.</div>
+<div class="sel" id="sel" role="group" aria-label="Personalize o guia">
+<div class="grp" data-g="tool"><span class="lab">Sua IA</span><button type="button" data-v="claude">Claude / Claude Code</button><button type="button" data-v="codex">ChatGPT / Codex</button></div>
+<div class="grp" data-g="os"><span class="lab">Seu sistema</span><button type="button" data-v="win">Windows</button><button type="button" data-v="mac">macOS</button><button type="button" data-v="linux">Linux</button></div>
+<span class="hint">O guia se adapta à sua escolha e ela vale para as outras páginas.</span></div>
+
+<div class="box"><b>Antes de começar</b>Você precisa do <span data-t="claude">Claude Code</span><span data-t="codex">Codex</span> instalado. Se ainda não tem, faça o <a href="../ia-expert/">guia de IA no modo expert</a>.</div>
 
 <h2>A ideia</h2>
 <p>Em vez de arrastar arquivo por arquivo, você joga tudo em uma pasta e pede para a IA <b>ler</b>, <b>classificar</b> e <b>organizar</b>. Você revisa. Ela faz o trabalho braçal.</p>
@@ -28,8 +33,9 @@
 <p>Crie a pasta <code>CURRICULO</code> e uma subpasta <code>_ENTRADA</code>. Coloque lá certificados, declarações, comprovantes e o que mais tiver, mesmo bagunçado e com nomes ruins (<code>scan0012.pdf</code>).</p>
 <div class="box aviso"><b>Cópia primeiro</b>Trabalhe sempre numa <b>cópia</b>. Seus originais ficam intactos em outro lugar.</div></div>
 
-<div class="passo"><h3><span class="n">2</span>Abra a IA dentro da pasta</h3><pre><button class="cp" type="button">Copiar</button>cd CURRICULO
-claude</pre></div>
+<div class="passo"><h3><span class="n">2</span>Abra a IA dentro da pasta</h3><pre data-t="claude"><button class="cp" type="button">Copiar</button>cd CURRICULO
+claude</pre><pre data-t="codex"><button class="cp" type="button">Copiar</button>cd CURRICULO
+codex</pre></div>
 
 <div class="passo"><h3><span class="n">3</span>Peça o inventário</h3>
 <p class="m">A IA lê cada arquivo e monta uma planilha com o que achou:</p><pre class="txt"><button class="cp" type="button">Copiar</button>Leia todos os arquivos da pasta _ENTRADA. Para cada um, extraia: nome do evento ou curso, instituição, data, carga horária, tipo (curso, congresso, estágio, publicação, monitoria, pesquisa, etc.) e o seu grau de certeza. Salve tudo em inventario.csv. Onde você não tiver certeza, deixe a célula vazia e escreva em uma coluna 'duvida' o motivo. Não invente nada.</pre></div>
@@ -41,7 +47,8 @@ claude</pre></div>
 <p class="m">O pedido "mostre antes e espere meu OK" evita surpresas. Use sempre em ações em massa.</p></div>
 
 <div class="passo"><h3><span class="n">6</span>Monte uma pasta por edital (sem duplicar arquivos)</h3>
-<p>Cada concurso ou residência pontua de um jeito. Em vez de copiar os PDFs para cada edital (e lotar o disco), peça <b>atalhos</b> (links físicos, ou <i>hard links</i>): o arquivo aparece em vários lugares, mas existe uma vez só.</p><pre class="txt"><button class="cp" type="button">Copiar</button>Leia o edital em EDITAIS/edital-x.pdf. Crie POR_EDITAL/edital-x/ e, para cada item do meu currículo que pontua nesse edital, crie um hard link (ln no Mac/Linux, mklink /H no Windows) para o arquivo original. Gere também um resumo.md com a pontuação estimada de cada categoria e o que falta para completar.</pre></div>
+<p>Cada concurso ou residência pontua de um jeito. Em vez de copiar os PDFs para cada edital (e lotar o disco), peça <b>atalhos</b> (links físicos, ou <i>hard links</i>): o arquivo aparece em vários lugares, mas existe uma vez só.</p>
+<pre class="txt"><button class="cp" type="button">Copiar</button>Leia o edital em EDITAIS/edital-x.pdf. Crie POR_EDITAL/edital-x/ e, para cada item do meu currículo que pontua nesse edital, crie um hard link (<span data-o="win">use mklink /H</span><span data-o="mac">use ln</span><span data-o="linux">use ln</span>) para o arquivo original. Gere também um resumo.md com a pontuação estimada de cada categoria e o que falta para completar.</pre></div>
 
 <div class="passo"><h3><span class="n">7</span>Gere os currículos</h3><pre class="txt"><button class="cp" type="button">Copiar</button>A partir do inventario.csv conferido, escreva meu currículo em Markdown, em ordem cronológica inversa, por seção (formação, pesquisa, publicações, eventos, monitorias). Use só informações do inventário. Depois me liste tudo que você não conseguiu confirmar.</pre>
 <p class="m">O texto serve de base para o Lattes, o LinkedIn e o currículo de cada edital.</p></div>
@@ -50,14 +57,18 @@ claude</pre></div>
 <ul class="l">
 <li><b>Dados pessoais:</b> certificados têm nome, CPF e RG. Prefira não enviar documentos de terceiros e apague o que não precisa.</li>
 <li><b>Sempre confira</b> datas, carga horária e nome dos eventos antes de enviar qualquer coisa a uma banca.</li>
-<li>Peça para a IA <b>dizer quando não sabe</b>. Uma célula vazia vale mais do que um dado inventado.</li>
-</ul>
+<li>Peça para a IA <b>dizer quando não sabe</b>. Uma célula vazia vale mais do que um dado inventado.</li></ul>
 
-<div class="nav2"><span></span></div>
 <footer>© Fernanda Damasceno de Souza · código por <a href="https://github.com/DamaTech00" target="_blank" rel="noopener noreferrer">Dama Tech</a><br>Conteúdo educativo. Confira sempre a documentação oficial: os comandos e as telas das ferramentas mudam com frequência.</footer>
 </main>
 <script>
-document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=b.parentElement.innerText.replace(/^Copiar\n?/,'').replace(/^Copiado!\n?/,'');navigator.clipboard.writeText(t.trim()).then(function(){b.textContent='Copiado!';setTimeout(function(){b.textContent='Copiar'},1500)})})});
+(function(){var b=document.body,S={tool:'claude',os:'win'};
+try{var u=navigator.userAgent;S.os=/Mac/i.test(u)&&!/iPhone|iPad/.test(u)?'mac':/Linux|X11/i.test(u)&&!/Android/.test(u)?'linux':'win';
+S.tool=localStorage.getItem('ml_tool')||S.tool;S.os=localStorage.getItem('ml_os')||S.os}catch(e){}
+function ap(){b.dataset.tool=S.tool;b.dataset.os=S.os;document.querySelectorAll('#sel button').forEach(function(x){var g=x.parentElement.dataset.g;x.setAttribute('aria-pressed',String(S[g]===x.dataset.v))})}
+document.querySelectorAll('#sel button').forEach(function(x){x.addEventListener('click',function(){var g=x.parentElement.dataset.g;S[g]=x.dataset.v;try{localStorage.setItem('ml_'+g,S[g])}catch(e){}ap()})});ap();
+document.querySelectorAll('.cp').forEach(function(x){x.addEventListener('click',function(){var t=x.parentElement.innerText.replace(/^(Copiar|Copiado!)\n?/,'');navigator.clipboard.writeText(t.trim()).then(function(){x.textContent='Copiado!';setTimeout(function(){x.textContent='Copiar'},1500)})})});
+})();
 </script>
 </body>
 </html>

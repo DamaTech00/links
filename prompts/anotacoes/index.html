@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>IA para organizar suas anotações | Prompts · Meu Locus</title>
-<meta name="description" content="Integre IA com Obsidian, Notion e Google Docs para organizar notas e estudos." />
+<title>IA para organizar suas anotações | Meu Locus</title>
+<meta name="description" content="Integre sua IA com Obsidian, Notion e Google Docs para organizar notas e estudos." />
 <meta property="og:title" content="IA para organizar suas anotações" />
-<meta property="og:description" content="Integre IA com Obsidian, Notion e Google Docs para organizar notas e estudos." />
+<meta property="og:description" content="Integre sua IA com Obsidian, Notion e Google Docs para organizar notas e estudos." />
 <meta name="theme-color" content="#100C2A" />
 <meta name="robots" content="noindex, nofollow" />
 <link rel="icon" href="../../favicon.svg?v=3" type="image/svg+xml" />
@@ -15,18 +15,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../estilo.css" />
 </head>
-<body>
+<body data-tool="claude" data-os="win">
 <main class="wrap">
 <div class="top"><span class="marca"><i>meu</i> locus</span><span></span></div>
 <div class="hero"><div class="avatar" role="img" aria-label="Fernanda"></div></div><p class="eyebrow" style="margin-top:18px">Meu Locus · Prompts</p><h1>IA para organizar suas <i>anotações</i></h1><p class="lead">Notas espalhadas em três aplicativos viram um acervo organizado, com links entre os assuntos e resumos prontos.</p>
-<div class="box"><b>Pré-requisito</b>IA instalada no computador (<a href="../ia-expert/">guia de IA no modo expert</a>). Escolha o aplicativo que você já usa.</div>
+<div class="sel" id="sel" role="group" aria-label="Personalize o guia">
+<div class="grp" data-g="tool"><span class="lab">Sua IA</span><button type="button" data-v="claude">Claude / Claude Code</button><button type="button" data-v="codex">ChatGPT / Codex</button></div>
+<div class="grp" data-g="os"><span class="lab">Seu sistema</span><button type="button" data-v="win">Windows</button><button type="button" data-v="mac">macOS</button><button type="button" data-v="linux">Linux</button></div>
+<span class="hint">O guia se adapta à sua escolha e ela vale para as outras páginas.</span></div>
+
+<div class="box"><b>Pré-requisito</b>O <span data-t="claude">Claude Code</span><span data-t="codex">Codex</span> instalado (<a href="../ia-expert/">guia de IA no modo expert</a>). Escolha o aplicativo que você já usa.</div>
 
 <h2>Obsidian · o mais simples</h2>
 <p>O Obsidian guarda tudo em arquivos <code>.md</code> numa pasta (o "cofre"). Como a IA trabalha com pastas, ela já enxerga tudo, sem precisar de integração.</p>
 <div class="passo"><ol class="l"><li>Descubra onde fica o seu cofre (o Obsidian mostra no seletor de cofres).</li>
 <li><b>Faça uma cópia da pasta inteira.</b></li>
-<li>No terminal: <code>cd caminho/do/cofre</code> e depois <code>claude</code>.</li></ol></div>
-<p>Crie um <code>CLAUDE.md</code> na raiz do cofre com as suas regras:</p><pre class="txt"><button class="cp" type="button">Copiar</button># Regras do meu cofre
+<li>No terminal, entre na pasta do cofre e abra a IA:</li></ol><pre data-o="win"><button class="cp" type="button">Copiar</button>cd "C:\Users\SeuNome\Documents\MeuCofre"</pre><pre data-o="mac linux"><button class="cp" type="button">Copiar</button>cd ~/Documents/MeuCofre</pre><pre data-t="claude"><button class="cp" type="button">Copiar</button>claude</pre><pre data-t="codex"><button class="cp" type="button">Copiar</button>codex</pre></div>
+<p>Crie um arquivo <span data-t="claude"><code>CLAUDE.md</code></span><span data-t="codex"><code>AGENTS.md</code></span> na raiz do cofre com as suas regras:</p><pre class="txt"><button class="cp" type="button">Copiar</button># Regras do meu cofre
 
 - Notas em Markdown, com título claro e links no formato [[nota]].
 - Nunca apague ou sobrescreva notas: crie uma nova ou acrescente no fim.
@@ -35,27 +40,35 @@
 <div class="box aviso"><b>Pause a sincronização</b>Se você sincroniza o cofre (Syncthing, iCloud, Obsidian Sync), faça a cópia de segurança antes. Evite editar a mesma nota no celular e pela IA ao mesmo tempo.</div>
 
 <h2>Notion</h2>
-<div class="passo"><p>O Notion tem conexão oficial com IAs (MCP). No Claude Code:</p><pre><button class="cp" type="button">Copiar</button>claude mcp add --transport http notion https://mcp.notion.com/mcp</pre>
-<p>Abra o <code>claude</code>, digite <code>/mcp</code>, escolha <b>notion</b> e faça o login na sua conta. A IA passa a poder buscar, ler e criar páginas.</p>
-<p class="m">Dica: conecte e teste primeiro com um espaço de trabalho de teste. Peça sempre "mostre antes de alterar".</p></div>
-<pre class="txt"><button class="cp" type="button">Copiar</button>Busque no Notion todas as páginas com a tag 'aula' e crie uma página-resumo com os temas, links para as páginas originais e uma lista do que está incompleto.</pre>
+<div class="passo"><p>O Notion tem conexão oficial com IAs (MCP).</p>
+<div data-t="claude"><p>No terminal:</p><pre><button class="cp" type="button">Copiar</button>claude mcp add --transport http notion https://mcp.notion.com/mcp</pre>
+<p>Abra o <code>claude</code>, digite <code>/mcp</code>, escolha <b>notion</b> e faça o login na sua conta.</p></div>
+<div data-t="codex"><p>Abra (ou crie) o arquivo <code>~/.codex/config.toml</code> e acrescente:</p><pre><button class="cp" type="button">Copiar</button>[mcp_servers.notion]
+url = "https://mcp.notion.com/mcp"</pre>
+<p>Depois rode <code>codex mcp login notion</code> e entre na sua conta do Notion. Se esse comando não existir na sua versão, veja <code>codex mcp --help</code> ou a documentação do Codex.</p></div>
+<p class="m">Dica: teste primeiro com um espaço de trabalho de teste. Peça sempre "mostre antes de alterar".</p></div><pre class="txt"><button class="cp" type="button">Copiar</button>Busque no Notion todas as páginas com a tag 'aula' e crie uma página-resumo com os temas, links para as páginas originais e uma lista do que está incompleto.</pre>
 
 <h2>Google Docs</h2>
-<div class="passo"><h3><span class="n">A</span>Conector do Google Drive</h3>
+<div class="passo" data-t="claude"><h3><span class="n">A</span>Conector do Google Drive</h3>
 <p>No <b>claude.ai → Configurações → Conectores</b>, conecte o Google Drive. A IA passa a buscar e ler seus documentos.</p></div>
-<div class="passo"><h3><span class="n">B</span>Exportar para Markdown</h3>
-<p>No Google Docs: <b>Arquivo → Download → Markdown (.md)</b>. Coloque os arquivos na pasta de trabalho (ou no cofre do Obsidian) e peça a organização como acima. Mais simples e sem permissões.</p></div>
+<div class="passo"><h3><span class="n" data-t="claude">B</span><span class="n" data-t="codex">A</span>Exportar para Markdown (funciona nas duas IAs)</h3>
+<p>No Google Docs: <b>Arquivo → Download → Markdown (.md)</b>. Coloque os arquivos na pasta de trabalho (ou no cofre do Obsidian) e peça a organização como acima. É o caminho mais simples e sem permissões extras.</p></div>
 
 <h2>Prompts úteis</h2><pre class="txt"><button class="cp" type="button">Copiar</button>Encontre notas duplicadas ou muito parecidas e proponha uma fusão. Não apague nada.</pre><pre class="txt"><button class="cp" type="button">Copiar</button>Transforme as notas soltas desta pasta em uma nota de estudo com: resumo em 5 linhas, pontos-chave, dúvidas em aberto e links relacionados.</pre><pre class="txt"><button class="cp" type="button">Copiar</button>Liste todas as tarefas e prazos que aparecem nas minhas notas desta semana, com o link da nota de origem.</pre>
 <h2>Cuidados</h2>
 <ul class="l"><li>Notas podem ter dados sensíveis (pacientes, senhas). Tire isso do que for para a IA.</li>
 <li>Resumos feitos por IA perdem nuances. Mantenha sempre o link para a nota original.</li></ul>
 
-<div class="nav2"><span></span></div>
 <footer>© Fernanda Damasceno de Souza · código por <a href="https://github.com/DamaTech00" target="_blank" rel="noopener noreferrer">Dama Tech</a><br>Conteúdo educativo. Confira sempre a documentação oficial: os comandos e as telas das ferramentas mudam com frequência.</footer>
 </main>
 <script>
-document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){var t=b.parentElement.innerText.replace(/^Copiar\n?/,'').replace(/^Copiado!\n?/,'');navigator.clipboard.writeText(t.trim()).then(function(){b.textContent='Copiado!';setTimeout(function(){b.textContent='Copiar'},1500)})})});
+(function(){var b=document.body,S={tool:'claude',os:'win'};
+try{var u=navigator.userAgent;S.os=/Mac/i.test(u)&&!/iPhone|iPad/.test(u)?'mac':/Linux|X11/i.test(u)&&!/Android/.test(u)?'linux':'win';
+S.tool=localStorage.getItem('ml_tool')||S.tool;S.os=localStorage.getItem('ml_os')||S.os}catch(e){}
+function ap(){b.dataset.tool=S.tool;b.dataset.os=S.os;document.querySelectorAll('#sel button').forEach(function(x){var g=x.parentElement.dataset.g;x.setAttribute('aria-pressed',String(S[g]===x.dataset.v))})}
+document.querySelectorAll('#sel button').forEach(function(x){x.addEventListener('click',function(){var g=x.parentElement.dataset.g;S[g]=x.dataset.v;try{localStorage.setItem('ml_'+g,S[g])}catch(e){}ap()})});ap();
+document.querySelectorAll('.cp').forEach(function(x){x.addEventListener('click',function(){var t=x.parentElement.innerText.replace(/^(Copiar|Copiado!)\n?/,'');navigator.clipboard.writeText(t.trim()).then(function(){x.textContent='Copiado!';setTimeout(function(){x.textContent='Copiar'},1500)})})});
+})();
 </script>
 </body>
 </html>
