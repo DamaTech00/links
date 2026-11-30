@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script>if(self!==top)document.write('<style>.ml-top{display:none!important}</style>')</script>
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="55 flashcards de Clínica Médica (Revisão IAMSPE).">
+<meta name="color-scheme" content="dark">
+<title>Revisão IAMSPE · Clínica Médica · meu locus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+</head>
+<body>
+<div class="ml-top"><a class="ml-back" href="./">← biblioteca</a><span class="ml-brand"><i>meu</i> locus</span></div>
+<div class="ml-note"><span>Material de estudo feito por uma estudante de medicina. Não substitui diretriz, protocolo ou avaliação médica: confira sempre na fonte oficial.</span></div>
+<style>
+/* Layout: header, topic filter chips, one large flip card, progress; list view as second mode */
+:root{
+  --bg:#f2f6f8; --surface:#ffffff; --fg:#14232b; --muted:#546a75; --line:#d5e0e6;
+  --accent:#8a2d5f; --accent-soft:#f3e0eb; --ok:#1e7a45; --ok-soft:#dff3e6; --bad:#b3261e; --bad-soft:#fbe3e1;
+  --f-display:'Playfair Display','Segoe UI',system-ui,sans-serif;
+  --f-body:Inter,'Segoe UI',system-ui,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1a20; --surface:#152630; --fg:#e6eff3; --muted:#93a9b4; --line:#26404d;
+  --accent:#e39ac0; --accent-soft:#3a1f30; --ok:#6fd39a; --ok-soft:#153323; --bad:#ff8f86; --bad-soft:#3d1a18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1a20; --surface:#152630; --fg:#e6eff3; --muted:#93a9b4; --line:#26404d;
+  --accent:#e39ac0; --accent-soft:#3a1f30; --ok:#6fd39a; --ok-soft:#153323; --bad:#ff8f86; --bad-soft:#3d1a18; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55;padding-inline:16px}
+.wrap{max-width:760px;margin-inline:auto;padding-block:28px 64px;display:flex;flex-direction:column;gap:20px}
+h1{font-family:var(--f-display);font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;font:inherit;font-size:.85rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.chip small{font-family:var(--f-mono);opacity:.75;margin-left:4px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tool{font:inherit;font-size:.85rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.tool[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;display:flex}
+.prog i{display:block;height:100%}
+.prog .g{background:var(--ok)}.prog .r{background:var(--bad)}
+.stats{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;min-height:260px;padding:24px;display:flex;flex-direction:column;gap:14px;cursor:pointer;user-select:none;text-align:left;font:inherit;color:inherit;width:100%}
+.card .tag{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.card .txt{font-size:1.15rem;line-height:1.5;flex:1;display:flex;align-items:center}
+.card .txt div{width:100%}
+.card.back{border-color:var(--accent);background:var(--accent-soft)}
+.card .hint{font-size:.78rem;color:var(--muted)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px;cursor:pointer}
+.b-no{background:var(--bad-soft);color:var(--bad)}.b-yes{background:var(--ok-soft);color:var(--ok)}
+.nav{display:flex;justify-content:space-between;gap:10px}
+.nav button{font:inherit;background:transparent;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:8px 14px;cursor:pointer}
+.list{display:flex;flex-direction:column;gap:8px}
+.list input{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.li summary{cursor:pointer;font-weight:500}
+.li p{margin:8px 0 0;color:var(--muted)}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+[hidden]{display:none!important}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Revisão IAMSPE</span>
+    <h1>Clínica Médica</h1>
+    <p class="lede">55 cards. Filtre por tema, marque o que errou e revise só os erros.</p>
+  </header>
+
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por tema"></div>
+
+  <div class="tools">
+    <button class="tool" id="mode" type="button" aria-pressed="false">Modo lista</button>
+    <button class="tool" id="shuf" type="button" aria-pressed="false">Embaralhar</button>
+    <button class="tool" id="onlyerr" type="button" aria-pressed="false">Só os que errei</button>
+    <button class="tool" id="reset" type="button">Zerar progresso</button>
+  </div>
+
+  <div class="prog" aria-hidden="true"><i class="g" id="pg"></i><i class="r" id="pr"></i></div>
+  <div class="stats"><span id="s1"></span><span id="s2"></span><span id="s3"></span></div>
+
+  <section id="study">
+    <button class="card" id="card" type="button" aria-live="polite"></button>
+    <div class="actions" id="act" hidden style="margin-top:12px">
+      <button class="b-no" id="no" type="button">Errei</button>
+      <button class="b-yes" id="yes" type="button">Acertei</button>
+    </div>
+    <div class="nav" style="margin-top:12px"><button id="prev" type="button">Anterior</button><button id="next" type="button">Próximo</button></div>
+  </section>
+
+  <section id="listv" class="list" hidden>
+    <input id="q" type="search" placeholder="Buscar no baralho" aria-label="Buscar">
+    <div id="items" class="list"></div>
+  </section>
+
+  <footer>Resumos feitos a partir de aulas de revisão. O progresso fica salvo só neste navegador.</footer>
+</div>
+
+<script>
+(function(){
+var DATA=[{"id": "icli-0", "g": "CAD EHH", "f": "Critérios diagnósticos de CAD (cetoacidose diabética)?", "b": "Os 3: <b>cetose<\/b> (beta-hidroxibutirato &ge; 3 ou cetonúria &ge; 2+), <b>acidose<\/b> (pH &lt; 7,3 e/ou HCO3 &lt; 15), <b>glicemia &gt; 200<\/b>.<br><br><i>🎭 Numerologia do três: 3 siglas, 3 critérios, BOHB &ge; 3.<\/i><br><br><div>(<b>Atualização (consenso internacional 2024, ADA/EASD/JBDS/AACE/DTS):<\/b> acidose = pH venoso <b>&lt;7,3<\/b> e/ou bicarbonato <b>&lt;18 mmol/L<\/b>. O corte de 15 do card vem da classificação antiga de gravidade. Cetonemia (β-hidroxibutirato) ≥3,0 mmol/L (ou cetonúria ≥2+) e glicemia ≥200 mg/dL ou DM conhecido: pode haver CAD <b>euglicêmica<\/b> (ex.: com iSGLT2). Fonte: resumo no PubMed, <i>Cleve Clin J Med<\/i> 2025, doi:10.3949/ccjm.92a.24089; conferir o texto do consenso.)<\/div>"}, {"id": "icli-1", "g": "CAD EHH", "f": "Critérios diagnósticos do EHH (estado hiperosmolar)?", "b": "<b>Sem cetose e sem acidose significativas<\/b>, osmolalidade &gt; <b>320<\/b>, glicose &gt; <b>600<\/b> (200 x 3).<br><br><i>🎭 EHH: 600 de glicose = 200 x 3, 320 de osmolalidade.<\/i>"}, {"id": "icli-2", "g": "CAD EHH", "f": "Principal desencadeante de CAD/EHH no Brasil x resto do mundo?", "b": "Brasil: <b>má adesão<\/b> medicamentosa. Resto do mundo: <b>infecção<\/b>."}, {"id": "icli-3", "g": "CAD EHH", "f": "Tratamento da CAD: ordem inicial (volume, insulina, potássio)?", "b": "1) <b>Volume<\/b> na 1ª hora (todos desidratados; SF ou Ringer); 2) <b>insulina regular<\/b> em bomba contínua; 3) <b>potássio<\/b> conforme dosagem. Insulina SC é possível apenas em CAD muito leve."}, {"id": "icli-4", "g": "CAD EHH", "f": "Potássio e insulina na CAD: pontos de corte?", "b": "K &lt; <b>3,3<\/b>: NÃO dar insulina, só repor K. K &ge; 3,3: inicia insulina (repor K se &lt; 5,2). K &gt; <b>5,2<\/b>: não repõe K. Insulina causa hipocalemia (shift intracelular).<br><br><i>🎭 3,3 trava a insulina; 5,2 trava o potássio.<\/i><br><br><div>(<b>Atualização (consenso 2024):<\/b> K <b>&lt;3,5 mmol/L<\/b> = adiar a insulina e repor potássio; K ≥3,5 = iniciar insulina. O corte de 3,3 era da diretriz anterior (2009). Fonte: mesmo consenso, doi:10.3949/ccjm.92a.24089.)<\/div>"}, {"id": "icli-5", "g": "CAD EHH", "f": "Meta de queda glicêmica na CAD e por que?", "b": "<b>50–70 mg/dL por hora<\/b>; mais rápido aumenta o risco de <b>edema cerebral<\/b>.<br><br><i>🎭 50 a 70 por hora: mais rápido que isso, o cérebro vira um balão (edema).<\/i>"}, {"id": "icli-6", "g": "CAD EHH", "f": "Bicarbonato e fosfato na CAD: quando repor?", "b": "<b>Bicarbonato<\/b> só se pH &lt; <b>6,9<\/b> (rotina não melhora desfechos). <b>Fosfato<\/b> só se &lt; <b>1<\/b> com sintomas (fraqueza muscular/respiratória).<br><br><i>🎭 Bicarbonato só abaixo de 6,9: acidose meia-boca não merece.<\/i>"}, {"id": "icli-7", "g": "CAD EHH", "f": "Glicemia ~250 na CAD: o que fazer com a bomba de insulina?", "b": "Reduzir a infusão à <b>metade<\/b> e associar <b>soro glicosado<\/b> (risco de hipoglicemia)."}, {"id": "icli-8", "g": "CAD EHH", "f": "Critérios de resolução de CAD e por que não usar cetonúria?", "b": "Cetonemia negativa, acidose resolvida, glicose &lt; 200 (no EHH: osmolalidade normalizada e glicose &lt; 250–300). <b>Cetonúria não serve<\/b>: mede acetoacetato/acetona, que sobem quando a insulina converte o beta-hidroxibutirato.<br><br><i>🎭 Cetonúria mente: é o bebê que ficou na festa depois que o beta-hidroxibutirato foi embora.<\/i>"}, {"id": "icli-9", "g": "CAD EHH", "f": "Qual corpo cetônico predomina na CAD e qual é medido no sangue x urina?", "b": "<b>Beta-hidroxibutirato<\/b> (principal; circula livre, medido na <b>cetonemia<\/b>). Urina mede <b>acetoacetato e acetona<\/b>."}, {"id": "icli-10", "g": "CAD EHH", "f": "Fase 3 da CAD: quando desligar a bomba de insulina?", "b": "Paciente consciente e comendo, inicia <b>basal-bolus SC<\/b>; desliga a bomba <b>1 hora após<\/b> a 1ª dose SC."}, {"id": "icli-11", "g": "CAD EHH", "f": "Questão IAMSPE: pegadinhas conceituais de CAD (cetonemia, gap, bicarbonato, fósforo)?", "b": "Hiperglicemia faz parte da definição; cetonemia diagnóstica é <b>&ge; 3<\/b> (não &gt; 2); anion gap não é critério; <b>bicarbonato de rotina não melhora<\/b> desfechos; hipofosfatemia grave não é comum."}, {"id": "icli-12", "g": "Espirometria", "f": "Distúrbio obstrutivo: critério pela espirometria x critério de DPOC pelo GOLD?", "b": "Obstrutivo = VEF1/CVF &lt; <b>limite inferior da normalidade<\/b> (individual). DPOC (GOLD) = VEF1/CVF pós-BD &lt; <b>0,7<\/b>. Pode haver obstrução (ex.: 0,73 com LIN 0,75) sem DPOC pelo GOLD.<br><br><i>🎭 LIN é o 'Limite Individual', 0,7 é do GOLD: cada pulmão tem o seu.<\/i>"}, {"id": "icli-13", "g": "Espirometria", "f": "Como diagnosticar distúrbio restritivo e obstrutivo formalmente?", "b": "Ambos exigem <b>pletismografia<\/b> (a espirometria só sugere). CVF reduzida com VEF1/CVF normal = <b>possível restritivo<\/b>.<br><br><div>(<b>Correção:<\/b> o <b>obstrutivo<\/b> se confirma pela <b>espirometria<\/b> (VEF1/CVF &lt; limite inferior da normalidade). A <b>pletismografia<\/b> (CPT &lt; LIN) é que é necessária para confirmar o <b>restritivo<\/b> e para definir o <b>misto<\/b>. CVF baixa com VEF1/CVF normal só <i>sugere<\/i> restrição.)<\/div>"}, {"id": "icli-15", "g": "DPOC", "f": "GOLD 2026: definição de exacerbador?", "b": "<b>&ge; 1 exacerbação moderada ou grave<\/b> no último ano (antes: &ge; 2 ou 1 com internação). Na prática quase todo mundo vira exacerbador.<br><br><i>🎭 Exacerbou uma vez de leve? Bem-vindo ao clube dos exacerbadores.<\/i>"}, {"id": "icli-17", "g": "DPOC", "f": "GOLD A e B: tratamento inicial?", "b": "<b>A<\/b>: qualquer broncodilatador. <b>B<\/b>: <b>LABA + LAMA<\/b> (sem corticoide inalatório). Foco no sintoma (dispneia).<br><br><i>🎭 A: qualquer bronco; B: LABA+LAMA. A letra B tem dois B (broncodilatadores).<\/i>"}, {"id": "icli-18", "g": "DPOC", "f": "Exacerbador persistente no DPOC: quando azitromicina, dupilumabe e roflumilaste?", "b": "<b>Azitromicina<\/b>: ex-fumante. <b>Dupilumabe<\/b>: bronquite crônica (perfil tipo 2). <b>Roflumilaste<\/b>: <b>VEF1 &lt; 50%<\/b> com bronquite crônica.<br><br><i>🎭 Azitro para quem já fumou, Dupi para bronquite, Roflu para VEF1 baixo: três 'bruxarias' de exacerbador.<\/i>"}, {"id": "icli-19", "g": "DPOC", "f": "DPOC exacerbado: ABCD do tratamento e duração?", "b": "<b>A<\/b>ntibiótico (se &ge; 2 critérios de Anthonisen, <b>obrigatório escarro purulento<\/b>; ~<b>5 dias<\/b>), <b>B<\/b>roncodilatador de curta (salbutamol), <b>C<\/b>orticoide <b>VO<\/b> 5–7 dias (EV não é superior), <b>O<\/b>xigênio com SatO2 <b>88–92%<\/b> (risco de carbonarcose).<br><br><i>🎭 ABCO: Antibiótico, Broncodilatador, Corticoide, Oxigênio 88–92.<\/i>"}, {"id": "icli-20", "g": "DPOC", "f": "VNI no DPOC exacerbado: indicação e contraindicações?", "b": "Indicada na <b>acidose respiratória<\/b> com falência; no DPOC tenta-se VNI mesmo com musculatura acessória/confusão leve. Contraindica: rebaixamento importante, indicação clara de IOT, <b>broncoaspiração<\/b> importante, choque, obstrução de via aérea.<br><br><i>🎭 No DPOC o VNI tenta até com tiragem: só desiste quem desmaia.<\/i>"}, {"id": "icli-21", "g": "Asma DPOC", "f": "Asma x DPOC em questão conceitual: o que NÃO confirma asma?", "b": "Hiperinsuflação ao Rx (ocorre nos dois), <b>IgE total<\/b> isolada, gasometria, pletismografia (é para restritivo). DPOC <b>pode<\/b> ter resposta ao broncodilatador e segue com VEF1/CVF &lt; 0,7. Melhor opção: espirometria com prova BD positiva."}, {"id": "icli-22", "g": "Insuficiência cardíaca", "f": "Diretriz brasileira de IC: classificação por FEVE?", "b": "<b>Reduzida<\/b> &lt; 50%; <b>preservada<\/b> &ge; 50%; <b>melhorada<\/b> (FE &le; 40% que ganha &gt; 10 pontos e passa de 40%).<br><br><i>🎭 Menos de 50 reduz, 50 ou mais preserva: metade e metade.<\/i><br><br><div>(<b>Conferir a fonte:<\/b> a classificação clássica (diretriz brasileira 2018/2021 e definição universal) é <b>reduzida ≤40%<\/b>, <b>levemente reduzida 41–49%<\/b> e <b>preservada ≥50%<\/b>; \"melhorada\" = FE ≤40% que ganha ≥10 pontos e passa de 40%. O card segue a aula (reduzida &lt;50%): veja qual critério a sua banca adota.)<\/div>"}, {"id": "icli-23", "g": "Insuficiência cardíaca", "f": "IC com FE em remissão x recuperada?", "b": "Ambas: FE &lt; 50% que ganha &gt; 10 pontos e passa de 50%. <b>Em remissão<\/b>: ainda com marcadores/eco alterados. <b>Recuperada<\/b>: marcadores e eco <b>normais<\/b>, assintomática.<br><br><i>🎭 Remissão: parou o sintoma, mas o eco ainda dá um sinal; Recuperada: tudo normal, de volta ao jogo.<\/i>"}, {"id": "icli-24", "g": "Insuficiência cardíaca", "f": "Diagnóstico de IC: papel do eletro, Rx e NT-proBNP?", "b": "Eletro: qualquer alteração (<b>eletro normal torna IC improvável<\/b>); Rx: cardiomegalia; NT-proBNP ajuda a <b>confirmar<\/b> (não só excluir); depois <b>ecocardiograma<\/b>.<br><br><div>(<b>Rx de tórax na IC:<\/b> cardiomegalia (índice cardiotorácico &gt;0,5), cefalização de vasos, linhas B de Kerley, derrame pleural e infiltrado peri-hilar \"em asa de borboleta\" no edema agudo.)<\/div><div><br><span>Rx de IC: aumento do índice cardiotorácico, cefalização, linhas B de Kerley e derrame pleural. <i>(Fonte: Wikimedia Commons, CC0)<\/i><\/span><\/div>"}, {"id": "icli-25", "g": "Insuficiência cardíaca", "f": "Tratamento da ICFEr: os 4 pilares?", "b": "<b>IECA/BRA/sacubitril-valsartana (ARNI)<\/b>, <b>betabloqueador<\/b> (de IC), <b>antagonista mineralocorticoide<\/b> e <b>iSGLT2<\/b>, até dose máxima tolerada.<br><br><i>🎭 Quarteto fantástico: ARNI, Beta, Espiro, Gliflozina.<\/i>"}, {"id": "icli-26", "g": "Insuficiência cardíaca", "f": "ICFEr sintomática apesar da terapia: indicação de CDI e TRC?", "b": "<b>CDI<\/b>: FE &lt; 35% (isquêmica; não isquêmica nível 2A). <b>TRC<\/b>: ritmo sinusal com BRE e QRS &gt; <b>150 ms<\/b> (1A) ou &gt; 120 ms (2A).<br><br><i>🎭 CDI para FE menor que 35, TRC para QRS maior que 150 (1A).<\/i>"}, {"id": "icli-27", "g": "Insuficiência cardíaca", "f": "ICFEr: indicações de hidralazina+nitrato, ferro EV e ivabradina?", "b": "<b>Hidralazina + nitrato<\/b>: afrodescendente (ou no lugar de IECA/BRA não tolerado). <b>Ferro EV<\/b>: ferritina &lt; 100 ou 100–300 com saturação &lt; 20%. <b>Ivabradina<\/b>: ritmo sinusal e FC &gt; 70.<br><br><i>🎭 Ferritina menor que 100: o ferro pede socorro. Ivabradina: FC acima de 70 em sinusal.<\/i>"}, {"id": "icli-29", "g": "Insuficiência cardíaca", "f": "Drogas que reduzem mortalidade na ICFEp?", "b": "<b>Nenhuma<\/b>. iSGLT2 e finerenona reduzem <b>internação<\/b>, não mortalidade."}, {"id": "icli-30", "g": "Insuficiência cardíaca", "f": "IC aguda: perfis A, B, L e C e conduta?", "b": "<b>A<\/b> (quente-seco): ambulatório. <b>L<\/b> (frio-seco): dar volume. <b>B<\/b> (quente-úmido, mais comum): diurético + vasodilatador. <b>C<\/b> (frio-úmido, mais grave): PAS &lt; 90 = vasopressor <b>+<\/b> inotrópico juntos; PAS &ge; 90 = inotrópico (+ diurético/vasodilatador).<br><br><i>🎭 A é o A de 'Alta ambulatorial', L é 'Lá vai soro', B é 'Bota diurético', C é 'Chama a UTI'.<\/i>"}, {"id": "icli-31", "g": "Insuficiência cardíaca", "f": "Droga vasoativa com inotropismo positivo quase puro, sem vasoconstrição significativa?", "b": "<b>Dobutamina<\/b>. Dopamina tem mais efeito cronotrópico; adrenalina/noradrenalina/vasopressina são vasoconstritoras.<br><br><i>🎭 DOBUtamina DOBra a contração do coração.<\/i>"}, {"id": "icli-32", "g": "SCA", "f": "SCA: como classificar com ECG e troponina?", "b": "<b>Supra de ST<\/b>: IAMCSST (troponina não importa). Sem supra: troponina elevada = <b>IAMSSST<\/b>; normal = <b>angina instável<\/b>.<br><br><div>(<b>Supra de ST:<\/b> elevação do ponto J em 2 derivações contíguas (≥1 mm; em V2–V3 ≥2 mm em homens ≥40 anos e ≥1,5 mm em mulheres). <b>Infra de ST<\/b> horizontal ou descendente indica isquemia subendocárdica.)<\/div><div><br><span>ECG de 12 derivações com supra de ST (IAMCSST). <i>(Fonte: Wikimedia Commons, CC BY-SA 4.0)<\/i><\/span><\/div><div><br><span>Esquema: segmento ST isoelétrico, supra e infra de ST. <i>(Fonte: Wikimedia Commons, CC BY-SA 4.0)<\/i><\/span><\/div>"}, {"id": "icli-33", "g": "SCA", "f": "IAMCSST com choque/hipoperfusão: conduta?", "b": "<b>Cateterismo<\/b> (angioplastia primária), com ou sem suporte inotrópico/vasopressor."}, {"id": "icli-34", "g": "SCA", "f": "IAMSSST: estratificação e prazo do cateterismo?", "b": "<b>Muito alto risco<\/b> (instabilidade elétrica, hemodinâmica, angina refratária, IC aguda): cat <b>&lt; 2 h<\/b>. <b>Alto risco<\/b> (ECG ou troponina alterados, <b>GRACE &gt; 140<\/b>): cat precoce <b>&lt; 24 h<\/b>. <b>Intermediário<\/b>: até <b>72 h<\/b>. Baixo risco com estratificação não invasiva é exceção.<br><br><i>🎭 Os 4 I do muito alto risco: Instabilidade elétrica, hemodinâmica, clínica (refratária)... e IC aguda.<\/i>"}, {"id": "icli-35", "g": "SCA", "f": "IAMSSST: quando pré-tratar com 2º antiagregante?", "b": "Muito alto risco ou cat &lt; 24 h: só AAS, <b>2º antiagregante decidido na hemodinâmica<\/b>. Cat &gt; 24 h ou tratamento conservador: <b>pré-tratar<\/b> com o 2º antiagregante."}, {"id": "icli-36", "g": "SCA", "f": "Qual 2º antiagregante em cada cenário de SCA?", "b": "<b>Trombólise<\/b>: só <b>clopidogrel<\/b>. <b>Angioplastia primária<\/b>: ticagrelor ou prasugrel (preferência). SSST clínico: <b>ticagrelor<\/b>. SSST com angioplastia: ticagrelor ou prasugrel. Precisa de anticoagulante: <b>clopidogrel<\/b> + AAS + ACO (terapia tripla, depois ACO sozinho após ~1 ano).<br><br><i>🎭 Trombólise só aceita o 'clo' (clopidogrel): o resto é para o cateter.<\/i>"}, {"id": "icli-37", "g": "SCA", "f": "Tempos-alvo no IAMCSST: porta-balão e porta-agulha?", "b": "<b>Porta-balão 90 min<\/b> (com hemodinâmica; até <b>120 min<\/b> se transferência). <b>Porta-agulha 30 min<\/b> para fibrinólise.<br><br><i>🎭 90 balões, 30 agulhas: balão é maior e demora mais.<\/i>"}, {"id": "icli-38", "g": "SCA", "f": "Dor em repouso persistente, infra de ST, troponina ainda não colhida: diagnóstico ainda indefinido entre quais?", "b": "<b>Angina instável x IAM sem supra<\/b> (definido pela troponina). Não é angina estável, Prinzmetal nem IAM com supra.<br><br><div>(O <b>infra de ST<\/b> (horizontal ou descendente) é o achado típico da isquemia sem supra; a troponina define se é angina instável ou IAMSSST.)<\/div><div><br><span>Infra de ST (esquema, painel inferior). <i>(Fonte: Wikimedia Commons, CC BY-SA 4.0)<\/i><\/span><\/div>"}, {"id": "icli-39", "g": "Pneumonia", "f": "CURB-65: componentes e uso?", "b": "<b>C<\/b>onfusão, <b>U<\/b>reia &ge; 43 mg/dL, <b>R<\/b>espiração &ge; 30 irpm, <b>B<\/b>aixa PA (&lt; 90/60), idade &ge; <b>65<\/b>. Na prova decide internação vs casa; na prática usa-se mais o PSI/PORT (5 classes).<br><br><i>🎭 CURB: Confusão, Ureia, Respira, Baixa PA, 65 anos: vira a Calçada de quem vai ser internado.<\/i>"}, {"id": "icli-40", "g": "Pneumonia", "f": "PSI/PORT: classes e destino do paciente?", "b": "Classes <b>I–II<\/b>: ambulatorial; <b>III<\/b>: individualizar (observação/internação breve); <b>IV–V<\/b>: internar (V geralmente UTI)."}, {"id": "icli-41", "g": "Pneumonia", "f": "PAC ambulatorial sem comorbidade: tratamento e ressalva sobre macrolídeo?", "b": "Monoterapia: <b>amoxicilina<\/b>, doxiciclina ou macrolídeo; boletim paulista mostra pneumococo cada vez mais resistente a macrolídeo, então <b>evitar macrolídeo isolado<\/b>."}, {"id": "icli-42", "g": "Pneumonia", "f": "PAC ambulatorial com comorbidade, enfermaria e UTI: esquemas?", "b": "Ambulatorial com comorbidade: <b>betalactâmico + macrolídeo<\/b> ou <b>quinolona respiratória<\/b>. Enfermaria: mesmo, EV. <b>UTI: sempre terapia dupla<\/b> (betalactâmico + macrolídeo ou + quinolona), nunca monoterapia."}, {"id": "icli-43", "g": "Pneumonia", "f": "Fatores de risco de Pseudomonas na PAC e cobertura?", "b": "<b>Bronquiectasia, DPOC, antibiótico EV nos últimos 90 dias<\/b>. Betalactâmico antipseudomonas (<b>piperacilina-tazobactam, cefepime<\/b>) + quinolona/aminoglicosídeo; muito resistentes: ceftazidima-avibactam."}, {"id": "icli-44", "g": "Pneumonia", "f": "Estudo CAPE COD: o que mostrou?", "b": "<b>Hidrocortisona<\/b> na PAC <b>grave<\/b> (necessidade de suporte ventilatório/oxigênio) como adjuvante.<br><br><div>(<b>CAPE COD (Dequin, <i>NEJM<\/i> 2023):<\/b> hidrocortisona 200 mg/dia na PAC grave reduziu a mortalidade em 28 dias (<b>6,2% vs 11,9%<\/b>) e a necessidade de intubação (HR 0,59). Fonte: PubMed, doi:10.1056/NEJMoa2215145.)<\/div>"}, {"id": "icli-45", "g": "Derrame pleural", "f": "Critérios de Light para exsudato?", "b": "Qualquer um: <b>proteína pleural/sérica &gt; 0,5<\/b>, <b>DHL pleural/sérico &gt; 0,6<\/b> ou <b>DHL pleural &gt; 2/3 do limite superior<\/b> sérico. Alta sensibilidade (confia no negativo; falsos positivos possíveis).<br><br><i>🎭 Light 0,5 / 0,6 / 2/3: meia-meia-dois-terços, a luz do exsudato.<\/i>"}, {"id": "icli-46", "g": "Derrame pleural", "f": "Causas típicas de transudato x exsudato?", "b": "<b>Transudato<\/b> (pressão hidrostática): IC, síndrome nefrótica, TEP... <b>Exsudato<\/b> (inflamatório): infecção, <b>tuberculose<\/b>, neoplasia."}, {"id": "icli-47", "g": "Derrame pleural", "f": "Derrame parapneumônico complicado: critérios 1-2-3-4-5?", "b": "<b>DHL &gt; 1000<\/b>, <b>pH &lt; 7,2<\/b>, <b>E<\/b>mpiema (pus), <b>glicose &lt; 40<\/b>, <b>G<\/b>ram positivo (bacterioscopia/cultura). Qualquer um: antibiótico + <b>drenagem torácica<\/b>.<br><br><i>🎭 1 2 3 4 5: DHL 1000, pH 2, o 3 vira E de empiema, glicose 40, o 5 parece G de Gram.<\/i><br><br><div>(<b>Imagem:<\/b> empiema é coleção pleural loculada, com realce da pleura na TC com contraste; no Rx de tórax, derrame pleural borra o seio costofrênico e forma menisco.)<\/div><div><br><span>TC com contraste: coleção pleural esquerda (empiema) junto a pulmão consolidado. <i>(Fonte: Wikimedia Commons, CC BY-SA 4.0)<\/i><\/span><\/div><div><br><span>Rx de tórax (PA e perfil): derrames pleurais bilaterais. <i>(Fonte: Wikimedia Commons, CC BY 4.0)<\/i><\/span><\/div>"}, {"id": "icli-48", "g": "Derrame pleural", "f": "Pneumonia com derrame no mesmo lado: conduta se optar por observar?", "b": "Tratar a pneumonia e <b>repetir imagem<\/b>; se o derrame não melhorar, <b>puncionar<\/b> para saber se é simples ou complicado."}, {"id": "icli-49", "g": "Pneumonia", "f": "Quadro agudo (febre, calafrios, tosse, dor torácica, opacidade focal): pensar em quê? E tuberculose?", "b": "<b>Pneumonia comunitária<\/b>. TB entra se tosse <b>crônica<\/b> ou se não melhorar. Hemorragia alveolar = infiltrado difuso (não focal). <b>Nosocomial<\/b> = início após 48 h de internação.<br><br><div>(<b>Rx na PAC:<\/b> consolidação lobar/segmentar com <b>broncograma aéreo<\/b> (brônquios com ar dentro do pulmão consolidado).)<\/div><div><br><span>Pneumonia lobar: consolidação (seta). <i>(Fonte: Wikimedia Commons, CC0)<\/i><\/span><\/div>"}, {"id": "icli-50", "g": "CAD EHH", "f": "CAD x EHH: espectro e deficiência de insulina?", "b": "Mesmo espectro: CAD tende a <b>deficiência absoluta<\/b>; EHH, <b>relativa<\/b>; podem se sobrepor."}, {"id": "icli-51", "g": "CAD EHH", "f": "IAMSPE em Clínica: tendência de questões e dica de estudo?", "b": "Muitas questões de &quot;pseudo-raciocínio&quot; que na verdade cobram <b>conceito<\/b> (mecanismo, efeito adverso). Revisar mecanismo de ação e efeitos colaterais de fármacos para <b>DM2<\/b> (ex.: incretinas/GLP-1)."}, {"id": "icli-52", "g": "DPOC", "f": "Qual classificação GOLD diferencia perfil sintomático e perfil exacerbador?", "b": "<b>A e B<\/b>: foco no <b>sintoma<\/b> (dispneia). <b>E<\/b>: foco na <b>exacerbação<\/b>. Corticoide inalatório, roflumilaste e azitromicina são para exacerbador."}, {"id": "icli-53", "g": "SCA", "f": "Quando a troponina é irrelevante no manejo de dor torácica no ECG?", "b": "Se há <b>supra de ST<\/b>: já é IAMCSST, não se espera troponina; vai à reperfusão (cateterismo)."}, {"id": "icli-54", "g": "SCA", "f": "Antiagregante na SCA com fibrilação atrial que precisa de anticoagulante?", "b": "<b>Clopidogrel + AAS + anticoagulante<\/b> inicialmente (terapia tripla), depois só anticoagulante (~1 ano)."}, {"id": "icli-55", "g": "Insuficiência cardíaca", "f": "NT-proBNP no diagnóstico de IC: papel atual?", "b": "Antes usado para <b>excluir<\/b>; hoje também <b>ajuda a confirmar<\/b>. NT-proBNP negativo: investigar outras causas."}, {"id": "icli-56", "g": "CAD EHH", "f": "Resumo: CAD x EHH", "b": "<table><tr><th>Item<\/th><th>CAD<\/th><th>EHH<\/th><\/tr><tr><td>Cetose<\/td><td>BOHB &ge; 3 / cetonúria &ge; 2+<\/td><td>Ausente<\/td><\/tr><tr><td>Acidose<\/td><td>pH &lt; 7,3 e/ou HCO3 &lt; 15<\/td><td>Ausente<\/td><\/tr><tr><td>Glicemia<\/td><td>&gt; 200<\/td><td>&gt; 600<\/td><\/tr><tr><td>Osmolalidade<\/td><td>—<\/td><td>&gt; 320<\/td><\/tr><tr><td>Resolução<\/td><td>Cetonemia neg + acidose resolvida + glicose &lt; 200<\/td><td>Osm normal + glicose &lt; 250–300<\/td><\/tr><\/table>"}, {"id": "icli-57", "g": "SCA", "f": "Resumo: IAMSSST e prazo do cateterismo", "b": "<table><tr><th>Risco<\/th><th>Critério<\/th><th>Cateterismo<\/th><\/tr><tr><td>Muito alto<\/td><td>Instabilidade elétrica, hemodinâmica ou clínica; IC aguda<\/td><td>&lt; 2 horas<\/td><\/tr><tr><td>Alto<\/td><td>ECG alterado, troponina+ ou GRACE &gt; 140<\/td><td>&lt; 24 horas<\/td><\/tr><tr><td>Intermediário<\/td><td>Comorbidades relevantes<\/td><td>Até 72 horas<\/td><\/tr><tr><td>Baixo<\/td><td>Nada acima<\/td><td>Estratificação não invasiva (exceção)<\/td><\/tr><\/table>"}];
+var KEY='fc-iamspe-clinica-medica';
+var st={}; try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+var groups=[]; DATA.forEach(function(c){if(groups.indexOf(c.g)<0)groups.push(c.g)});
+var sel='__all', order=[], pos=0, flipped=false, shuffled=false, onlyerr=false;
+function clean(h){return String(h).replace(/<script[\s\S]*?<\/script>/gi,'').replace(/ on\w+="[^"]*"/gi,'')}
+function pool(){return DATA.filter(function(c){return (sel==='__all'||c.g===sel)&&(!onlyerr||st[c.id]==='n')})}
+function build(){order=pool().map(function(c){return c.id}); if(shuffled){for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}} pos=0;flipped=false;render();list()}
+function byId(id){return DATA.filter(function(c){return c.id===id})[0]}
+function chips(){var h='<button class="chip" data-g="__all" aria-pressed="'+(sel==='__all')+'">Todos<small>'+DATA.length+'</small></button>';
+  groups.forEach(function(g){var n=DATA.filter(function(c){return c.g===g}).length;h+='<button class="chip" data-g="'+g.replace(/"/g,'&quot;')+'" aria-pressed="'+(sel===g)+'">'+g+'<small>'+n+'</small></button>'});
+  $('chips').innerHTML=h;
+  $('chips').querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){sel=b.getAttribute('data-g');chips();build()})})}
+function stats(){var scope=DATA.filter(function(c){return sel==='__all'||c.g===sel});var g=0,r=0;scope.forEach(function(c){if(st[c.id]==='y')g++;else if(st[c.id]==='n')r++});
+  $('pg').style.width=(g/scope.length*100)+'%';$('pr').style.width=(r/scope.length*100)+'%';
+  $('s1').textContent=scope.length+' cards no tema';$('s2').textContent=g+' acertos';$('s3').textContent=r+' erros · '+(scope.length-g-r)+' novos'}
+function render(){stats();var c=$('card');
+  if(!order.length){c.className='card';c.innerHTML='<div class="txt"><div>'+(onlyerr?'Nenhum erro neste tema. Bom trabalho.':'Sem cards neste filtro.')+'</div></div>';$('act').hidden=true;return}
+  var k=byId(order[pos]);c.className='card'+(flipped?' back':'');
+  c.innerHTML='<span class="tag">'+k.g+' · '+(pos+1)+' de '+order.length+'</span><div class="txt"><div>'+clean(flipped?k.b:k.f)+'</div></div><span class="hint">'+(flipped?'Você acertou?':'Toque para ver a resposta')+'</span>';
+  $('act').hidden=!flipped}
+function go(d){if(!order.length)return;pos=(pos+d+order.length)%order.length;flipped=false;render()}
+function mark(v){var id=order[pos];st[id]=v;save();if(onlyerr&&v==='y'){order.splice(pos,1);if(pos>=order.length)pos=0;flipped=false;render();return}go(1)}
+$('card').addEventListener('click',function(){if(!order.length)return;flipped=!flipped;render()});
+$('yes').addEventListener('click',function(){mark('y')});$('no').addEventListener('click',function(){mark('n')});
+$('next').addEventListener('click',function(){go(1)});$('prev').addEventListener('click',function(){go(-1)});
+$('shuf').addEventListener('click',function(){shuffled=!shuffled;this.setAttribute('aria-pressed',shuffled);build()});
+$('onlyerr').addEventListener('click',function(){onlyerr=!onlyerr;this.setAttribute('aria-pressed',onlyerr);build()});
+$('reset').addEventListener('click',function(){if(this.dataset.armed){st={};save();delete this.dataset.armed;this.textContent='Zerar progresso';build()}else{this.dataset.armed=1;this.textContent='Toque de novo para confirmar';var b=this;setTimeout(function(){delete b.dataset.armed;b.textContent='Zerar progresso'},3000)}});
+$('mode').addEventListener('click',function(){var l=$('listv').hidden;$('listv').hidden=!l;$('study').hidden=l;this.setAttribute('aria-pressed',l);this.textContent=l?'Modo estudo':'Modo lista'});
+function list(){var q=($('q').value||'').toLowerCase();var h='';DATA.filter(function(c){return(sel==='__all'||c.g===sel)&&(!q||(c.f+' '+c.b).toLowerCase().indexOf(q)>=0)}).forEach(function(c){h+='<details class="li"><summary>'+clean(c.f)+'</summary><p>'+clean(c.b)+'</p></details>'});
+  $('items').innerHTML=h||'<div class="empty">Nada encontrado.</div>'}
+$('q').addEventListener('input',list);
+document.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT')return;if(e.key===' '||e.key==='Enter'){if(document.activeElement===$('card'))return;e.preventDefault();$('card').click()}else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)});
+chips();build();
+})();
+</script>
+
+
+
+<style id="v4-meu-locus">
+/* V4 meu locus: sobrescreve os tokens e as fontes do material original */
+:root{color-scheme:dark;--accent:#D9B8FF!important;--accent-soft:#2E2160!important;--bad:#FF8FA3!important;--bad-soft:#3A1838!important;--bg:#100C2A!important;--fg:#EDE6FF!important;--line:#3A2F66!important;--muted:#B9AED6!important;--ok:#7DDBA8!important;--ok-soft:#15302A!important;--surface:rgba(26,20,64,.88)!important;}
+html{background:#0B0820}
+body{background:url("padrao-lilas.png") 0 0/620px auto repeat,
+  radial-gradient(760px 460px at 50% -6%,rgba(168,96,216,.34) 0%,rgba(168,96,216,0) 62%),
+  radial-gradient(600px 420px at 100% 100%,rgba(58,91,208,.18) 0%,rgba(58,91,208,0) 60%),
+  linear-gradient(180deg,#100C2A 0%,#0B0820 100%)!important;background-attachment:fixed!important;background-color:#100C2A!important;color:#EDE6FF!important;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0}
+h1,h2{font-family:"Playfair Display",Georgia,serif!important;letter-spacing:-.01em}
+h1{font-weight:800!important}
+a{color:#D9B8FF}
+::selection{background:#A860D8;color:#fff}
+.ml-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  max-width:1100px;margin:0 auto;padding:14px 16px 0;font-family:Inter,system-ui,sans-serif}
+.ml-back{color:#D9B8FF;text-decoration:none;font-size:.9rem;font-weight:600;border:1px solid rgba(216,184,255,.26);
+  border-radius:99px;padding:6px 14px;background:rgba(160,96,216,.10)}
+.ml-back:hover,.ml-back:focus-visible{background:rgba(160,96,216,.22);outline:none}
+.ml-brand{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:1.15rem;color:#EDE6FF;letter-spacing:-.01em}
+.ml-brand i{font-style:italic;background:linear-gradient(90deg,#3A5BD0,#A860D8);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.ml-note{max-width:1100px;margin:10px auto 0;padding:0 16px;font-family:Inter,system-ui,sans-serif;font-size:.82rem;color:#B9AED6}
+.ml-note span{display:block;border:1px solid rgba(216,184,255,.26);border-left:3px solid #A860D8;border-radius:8px;padding:8px 12px;background:rgba(160,96,216,.08)}
+.ml-warn{position:sticky;top:0;z-index:60;background:#2A0F2E;border-bottom:1px solid #FB923C;color:#FFE4CC;
+  font-family:Inter,system-ui,sans-serif;font-size:.85rem;line-height:1.4;padding:8px 16px;text-align:center}
+.ml-warn b{color:#FB923C}
+@media print{.ml-top,.ml-note,.ml-warn{display:none}}
+</style>
+<script>if (window.self !== window.top) { let t = document.querySelector(".ml-top"); if(t) t.style.display = "none"; }</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script>if(self!==top)document.write('<style>.ml-top{display:none!important}</style>')</script>
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="38 flashcards de Pediatria e Emergência (Revisão IAMSPE).">
+<meta name="color-scheme" content="dark">
+<title>Revisão IAMSPE · Pediatria e Emergência · meu locus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+</head>
+<body>
+<div class="ml-top"><a class="ml-back" href="./">← biblioteca</a><span class="ml-brand"><i>meu</i> locus</span></div>
+<div class="ml-note"><span>Material de estudo feito por uma estudante de medicina. Não substitui diretriz, protocolo ou avaliação médica: confira sempre na fonte oficial.</span></div>
+<style>
+/* Layout: header, topic filter chips, one large flip card, progress; list view as second mode */
+:root{
+  --bg:#f2f6f8; --surface:#ffffff; --fg:#14232b; --muted:#546a75; --line:#d5e0e6;
+  --accent:#8a2d5f; --accent-soft:#f3e0eb; --ok:#1e7a45; --ok-soft:#dff3e6; --bad:#b3261e; --bad-soft:#fbe3e1;
+  --f-display:'Playfair Display','Segoe UI',system-ui,sans-serif;
+  --f-body:Inter,'Segoe UI',system-ui,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1a20; --surface:#152630; --fg:#e6eff3; --muted:#93a9b4; --line:#26404d;
+  --accent:#e39ac0; --accent-soft:#3a1f30; --ok:#6fd39a; --ok-soft:#153323; --bad:#ff8f86; --bad-soft:#3d1a18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1a20; --surface:#152630; --fg:#e6eff3; --muted:#93a9b4; --line:#26404d;
+  --accent:#e39ac0; --accent-soft:#3a1f30; --ok:#6fd39a; --ok-soft:#153323; --bad:#ff8f86; --bad-soft:#3d1a18; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55;padding-inline:16px}
+.wrap{max-width:760px;margin-inline:auto;padding-block:28px 64px;display:flex;flex-direction:column;gap:20px}
+h1{font-family:var(--f-display);font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;font:inherit;font-size:.85rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:600}
+.chip small{font-family:var(--f-mono);opacity:.75;margin-left:4px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tool{font:inherit;font-size:.85rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.tool[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;display:flex}
+.prog i{display:block;height:100%}
+.prog .g{background:var(--ok)}.prog .r{background:var(--bad)}
+.stats{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;min-height:260px;padding:24px;display:flex;flex-direction:column;gap:14px;cursor:pointer;user-select:none;text-align:left;font:inherit;color:inherit;width:100%}
+.card .tag{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.card .txt{font-size:1.15rem;line-height:1.5;flex:1;display:flex;align-items:center}
+.card .txt div{width:100%}
+.card.back{border-color:var(--accent);background:var(--accent-soft)}
+.card .hint{font-size:.78rem;color:var(--muted)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px;cursor:pointer}
+.b-no{background:var(--bad-soft);color:var(--bad)}.b-yes{background:var(--ok-soft);color:var(--ok)}
+.nav{display:flex;justify-content:space-between;gap:10px}
+.nav button{font:inherit;background:transparent;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:8px 14px;cursor:pointer}
+.list{display:flex;flex-direction:column;gap:8px}
+.list input{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.li summary{cursor:pointer;font-weight:500}
+.li p{margin:8px 0 0;color:var(--muted)}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+[hidden]{display:none!important}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Revisão IAMSPE</span>
+    <h1>Pediatria e Emergência</h1>
+    <p class="lede">38 cards. Filtre por tema, marque o que errou e revise só os erros.</p>
+  </header>
+
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por tema"></div>
+
+  <div class="tools">
+    <button class="tool" id="mode" type="button" aria-pressed="false">Modo lista</button>
+    <button class="tool" id="shuf" type="button" aria-pressed="false">Embaralhar</button>
+    <button class="tool" id="onlyerr" type="button" aria-pressed="false">Só os que errei</button>
+    <button class="tool" id="reset" type="button">Zerar progresso</button>
+  </div>
+
+  <div class="prog" aria-hidden="true"><i class="g" id="pg"></i><i class="r" id="pr"></i></div>
+  <div class="stats"><span id="s1"></span><span id="s2"></span><span id="s3"></span></div>
+
+  <section id="study">
+    <button class="card" id="card" type="button" aria-live="polite"></button>
+    <div class="actions" id="act" hidden style="margin-top:12px">
+      <button class="b-no" id="no" type="button">Errei</button>
+      <button class="b-yes" id="yes" type="button">Acertei</button>
+    </div>
+    <div class="nav" style="margin-top:12px"><button id="prev" type="button">Anterior</button><button id="next" type="button">Próximo</button></div>
+  </section>
+
+  <section id="listv" class="list" hidden>
+    <input id="q" type="search" placeholder="Buscar no baralho" aria-label="Buscar">
+    <div id="items" class="list"></div>
+  </section>
+
+  <footer>Resumos feitos a partir de aulas de revisão. O progresso fica salvo só neste navegador.</footer>
+</div>
+
+<script>
+(function(){
+var DATA=[{"id": "iped-0", "g": "Prova IAMSPE", "f": "Os 5 temas de Pediatria mais cobrados no IAMSPE nos últimos 5 anos?", "b": "<b>Crescimento e desenvolvimento<\/b>, <b>doenças exantemáticas<\/b>, pneumonia/síndrome gripal, nariz-ouvido-laringe e <b>anemias<\/b> (foco em <b>anemia ferropriva<\/b>, a favorita)."}, {"id": "iped-1", "g": "Desenvolvimento", "f": "Regra do desenvolvimento neuropsicomotor: direção da mielinização e desaparecimento dos reflexos?", "b": "<b>Céfalo-caudal<\/b> e <b>próximo-distal<\/b>; reflexos primitivos são proteção até a aquisição da habilidade voluntária. Motor fino (pinça) é mais tardio."}, {"id": "iped-2", "g": "Desenvolvimento", "f": "Pegadinha IAMSPE: &quot;marcos até os 6 meses&quot;?", "b": "A banca pode pedir marco de <b>qualquer idade até 6 meses<\/b> (2, 4, 5 meses). Cuidado com distratores absurdos (ficar de pé aos 6 m) e palavras que maximizam (&quot;precisa&quot;, &quot;sem oscilação&quot;)."}, {"id": "iped-3", "g": "Desenvolvimento", "f": "Marcos do desenvolvimento aos 2 meses?", "b": "Fixa o rosto, reage ao som, segue objeto até a linha média, vocaliza (não é choro) e <b>levanta a cabeça em prono<\/b>."}, {"id": "iped-4", "g": "Desenvolvimento", "f": "Marcos aos 4 meses?", "b": "Observa a própria mão, acompanha <b>180°<\/b>, grita, <b>controle cervical completo<\/b>, <b>preensão voluntária<\/b> (perde a reflexa).<br><br><i>🎭 Aos 4 meses o bebê descobre as próprias mãos e tira o controle da cabeça.<\/i>"}, {"id": "iped-5", "g": "Desenvolvimento", "f": "Marcos aos 6 e 9 meses?", "b": "<b>6 meses<\/b>: rola, tenta alcançar objetos, volta-se para o som (sem precisão), senta com apoio; introdução alimentar. <b>9 meses<\/b>: <b>senta sem apoio<\/b>, balbucia, noção de permanência do objeto (esconde-achou)."}, {"id": "iped-6", "g": "Desenvolvimento", "f": "Marcos aos 12, 15, 18 e 24 meses?", "b": "<b>12 m<\/b>: fica de pé com apoio. <b>15 m<\/b>: primeiras palavras e primeiros passos. <b>18 m<\/b>: anda sozinho. <b>24 m<\/b>: corre. (Engatinhar não é obrigatório.)<br><br><i>🎭 12 em pé com apoio, 15 primeiros passos, 18 anda, 24 corre: de 3 em 3 meses (mais ou menos).<\/i>"}, {"id": "iped-7", "g": "Exantemas", "f": "Sarampo: tríade, exantema, sinal patognomônico e complicações?", "b": "Tosse, coriza, conjuntivite (3 Cs); exantema <b>céfalo-caudal<\/b> (retroauricular); <b>mancha de Koplik<\/b> (branca com fundo azulado na mucosa jugal). Complicações: pneumonia e <b>PEES<\/b> (6–10 anos depois, fatal).<br><br><i>🎭 Sarampo: Koplik é a mancha com glitter azul na bochecha.<\/i>"}, {"id": "iped-8", "g": "Exantemas", "f": "Rubéola: pista clínica e complicação?", "b": "<b>Adenomegalia retroauricular/subocipital<\/b>, exantema róseo. Complicação: <b>síndrome da rubéola congênita<\/b> (surdez, catarata/cegueira, cardiopatia).<br><br><i>🎭 Bebê de rubéola não vê, não ouve, corta o coração.<\/i>"}, {"id": "iped-9", "g": "Exantemas", "f": "Eritema infeccioso: agente, exantema e complicações?", "b": "<b>Parvovírus B19<\/b>; face esbofeteada (eritema malar), exantema <b>rendilhado<\/b> recorrente. <b>Crise aplástica<\/b> (anemia + reticulócitos baixos, ex.: falciforme) e <b>hidropsia fetal<\/b> na gestação.<br><br><i>🎭 Eritema infeccioso = irmão do súbito que levou um tapa na cara.<\/i>"}, {"id": "iped-10", "g": "Exantemas", "f": "Exantema súbito (roséola): agente, curso e complicação mais comum?", "b": "<b>HHV-6 (ou 7)<\/b>; febre muito alta (39–40 °C) por <b>3 dias<\/b>, o exantema surge quando a febre cessa (não coça nem descama). Complicação mais comum: <b>convulsão febril<\/b>.<br><br><i>🎭 Roséola: 3 dias de fogo, depois o pintado aparece e a febre vai embora.<\/i>"}, {"id": "iped-11", "g": "Exantemas", "f": "Varicela: lesões e complicação temida?", "b": "<b>Pleomorfismo<\/b> (mácula, pápula, vesícula, úlcera e crosta em estágios diferentes). Complicação neurológica: <b>cerebelite<\/b> (ataxia)."}, {"id": "iped-12", "g": "Exantemas", "f": "Escarlatina: causa, sinais e por que é a exantemática que precisa de antibiótico?", "b": "<b>Estreptococo<\/b> (não é vírus); faringite + exantema em <b>lixa<\/b>, sinal de <b>Pastia<\/b> (dobras), <b>Filatov<\/b> (palidez perioral), língua em framboesa. Tratamento: <b>penicilina/amoxicilina<\/b>.<br><br><i>🎭 Escarlatina: Pastia nas dobras, Filatov de nariz branco: roupa de palhaço vermelha.<\/i>"}, {"id": "iped-13", "g": "Exantemas", "f": "Mão-pé-boca: agente mais associado e problema clínico?", "b": "<b>Enterovírus, Coxsackie A16<\/b>; lesões orais, mãos, pés e glúteos; dor oral leva à desidratação (às vezes internar)."}, {"id": "iped-14", "g": "Exantemas", "f": "Critérios clássicos de Kawasaki (FEBRÃO)?", "b": "<b>F<\/b>ebre &ge; 5 dias + 4 de 5: <b>E<\/b>xtremidades (edema/eritema, descamação), <b>B<\/b>oca/lábios (língua em framboesa), <b>R<\/b>ash polimorfo, <b>A<\/b>denomegalia cervical unilateral &gt; 1,5 cm, <b>O<\/b>lhos (conjuntivite bilateral não purulenta).<br><br><i>🎭 FEBRÃO: Febre, Extremidades, Boca, Rash, Adenomegalia, Olhos.<\/i>"}, {"id": "iped-15", "g": "Exantemas", "f": "Kawasaki: tratamento, doses e investigação cardíaca?", "b": "<b>Imunoglobulina 2 g/kg<\/b> + <b>AAS<\/b> (dose alta, 80–100 mg/kg/dia); <b>ecocardiograma<\/b> (aneurisma coronariano); se normal na fase aguda, repetir na fase subaguda (~<b>14 dias<\/b>). Sem antibiótico (vasculite)."}, {"id": "iped-16", "g": "Exantemas", "f": "Língua em framboesa: pensar em quais doenças?", "b": "<b>Escarlatina e Kawasaki<\/b> (não é patognomônica de nenhuma)."}, {"id": "iped-17", "g": "Anemia ferropriva", "f": "Abordagem da anemia: reticulócitos e VCM?", "b": "Reticulócitos (hiper x hipoproliferativa) + <b>VCM<\/b>: alto = <b>folato/B12<\/b>; baixo = <b>ferropriva e talassemia<\/b>; normal = doença crônica, falciforme, hemolítica."}, {"id": "iped-18", "g": "Anemia ferropriva", "f": "Hemograma/ferro típicos da anemia ferropriva?", "b": "<b>VCM e HCM baixos<\/b> (micro/hipocrômica), <b>RDW alto<\/b> (anisocitose), ferro sérico e ferritina baixos, <b>transferrina/TIBC aumentada<\/b>. Início pode ter VCM normal.<br><br><i>🎭 Ferropriva: pequena, pálida e desigual (micro, hipo, RDW alto).<\/i>"}, {"id": "iped-19", "g": "Anemia ferropriva", "f": "Por que há trombocitose na anemia ferropriva?", "b": "Hipóxia estimula eritropoietina e o mesmo estímulo aumenta <b>trombopoietina<\/b>: <b>plaquetose reativa<\/b> (às vezes &gt; 1 milhão). Reticulócitos NÃO aumentam (falta ferro)."}, {"id": "iped-20", "g": "Anemia ferropriva", "f": "Perfil de ferro: por que TIBC alto e saturação de transferrina baixa na ferropriva?", "b": "Corpo produz mais <b>transferrina<\/b> (TIBC alto) mas há pouco ferro para transportar: <b>índice de saturação baixo<\/b>."}, {"id": "iped-21", "g": "Anemia ferropriva", "f": "Tratamento da anemia ferropriva em crianças: dose e duração?", "b": "<b>Ferro elementar 3–6 mg/kg/dia<\/b> por <b>3 a 6 meses<\/b> ou até normalizar Hb e estoques (ferritina/ferro sérico).<br><br><i>🎭 3–6 mg/kg por 3–6 meses: três a seis, nos dois lugares.<\/i>"}, {"id": "iped-22", "g": "Anemia ferropriva", "f": "Resposta ao ferro: cronologia de reticulócitos e hemoglobina?", "b": "<b>Reticulócitos<\/b> sobem em <b>3–5 dias<\/b>; <b>Hb<\/b> sobe em 7–10 dias; em ~1 mês espera-se <b>+1 g/dL<\/b>. Corrigir a anemia não encerra o tratamento: precisa repor os estoques."}, {"id": "iped-23", "g": "Pneumonia pediátrica", "f": "Diagnóstico de pneumonia típica em criança sem gravidade: precisa de Rx?", "b": "<b>Não<\/b>: clínica (febre, taquipneia, ausculta localizada) basta. Rx para complicações."}, {"id": "iped-24", "g": "Pneumonia pediátrica", "f": "Agentes de pneumonia por faixa etária pediátrica?", "b": "&lt; 2 meses: <b>estreptococo B<\/b>, enterobactérias, listeria. 2–6 meses: <b>Chlamydia trachomatis<\/b> (afebril, conjuntivite). 7 m–5 anos: vírus; bactéria: <b>pneumococo<\/b> e <b>H. influenzae<\/b>. &gt; 5 anos: <b>Mycoplasma<\/b>/C. pneumoniae.<br><br><i>🎭 2–6 meses: Chlamydia (conjuntivite); 7m–5a: pneumo e Haemophilus; &gt;5a: atípicos.<\/i>"}, {"id": "iped-25", "g": "Pneumonia pediátrica", "f": "Pneumonia típica x atípica na criança: Rx e clínica?", "b": "<b>Típica<\/b>: início agudo, padrão <b>lobar<\/b>, pode ter derrame, pneumatocele. <b>Atípica<\/b> (&gt; 5 a): evolução arrastada, tosse seca, pouca febre, infiltrado <b>intersticial/difuso<\/b>, manifestações sistêmicas (artralgia, hemólise)."}, {"id": "iped-26", "g": "Pneumonia pediátrica", "f": "Tratamento ambulatorial de PAC típica em criança?", "b": "<b>Amoxicilina 50 mg/kg/dia<\/b> (8/8 ou 12/12 h; até 90 mg/kg/dia), reavaliar em <b>48 h<\/b>. <b>Amoxicilina-clavulanato<\/b> só se suspeita de H. influenzae (ex.: não vacinada); não usar macrolídeo isolado como padrão. Pneumococo é sensível à amoxicilina."}, {"id": "iped-27", "g": "Pneumonia pediátrica", "f": "Quem internar na pneumonia infantil?", "b": "<b>&lt; 2 meses<\/b> (SBP) ou &lt; 6 meses (Nelson), insuficiência respiratória/hipoxemia, suspeita de S. aureus, incapacidade de hidratar-se, falha ambulatorial, complicações, comorbidade/imunossupressão. Hospitalar: <b>penicilina/ampicilina<\/b> (pneumococo)."}, {"id": "iped-28", "g": "Otite", "f": "Sinal mais característico de otite média aguda e achado que não é otite?", "b": "<b>Abaulamento da membrana timpânica<\/b> (otalgia + hiperemia importante). Apenas hiperemia leve sem abaulamento/otorreia: <b>não é OMA<\/b>; conduta expectante, analgesia e reavaliação em 48 h."}, {"id": "iped-29", "g": "Otite", "f": "Otite média aguda: quando tratar com antibiótico?", "b": "<b>Todos<\/b> com otorreia ou sintomas graves; <b>&lt; 6 meses<\/b>; bilateral (geralmente). Unilateral sem otorreia em &ge; 6 meses: pode <b>observar 48 h<\/b>. Droga: <b>amoxicilina<\/b>.<br><br><i>🎭 Otorreia, menor de 6 meses e bilateral: antibiótico sem pensar.<\/i>"}, {"id": "iped-30", "g": "Otite", "f": "Otite externa: história e tratamento?", "b": "Piscina/corpo estranho; otalgia, prurido, <b>conduto edemaciado<\/b> com secreção, <b>sem abaulamento<\/b>. Tratamento: <b>analgesia + antibiótico tópico<\/b> (não VO)."}, {"id": "iped-31", "g": "Desenvolvimento", "f": "Por que o controle de tronco/mielinização explica os marcos até 6 meses?", "b": "Reflexos primitivos somem à medida que a mielinização (<b>céfalo-caudal, próximo-distal<\/b>) dá habilidade voluntária: pinça incompleta aos 6 m, completa aos 9 m."}, {"id": "iped-32", "g": "Exantemas", "f": "Exantemas: pistas-chave (Koplik, Pastia, face esbofeteada, polimorfismo, acral)?", "b": "<b>Koplik<\/b>: sarampo. <b>Pastia/Filatov<\/b>: escarlatina. <b>Face esbofeteada<\/b>: eritema infeccioso. <b>Várias fases de lesão<\/b>: varicela. <b>Mão, pé, boca<\/b>: Coxsackie. Associe febre + morfologia + distribuição + cronologia."}, {"id": "iped-33", "g": "Exantemas", "f": "Kawasaki: por que o ecocardiograma normal na fase aguda não encerra a investigação?", "b": "Aneurisma coronariano <b>não aparece na fase aguda<\/b>: repetir eco na fase <b>subaguda (~14 dias)<\/b>."}, {"id": "iped-34", "g": "Exantemas", "f": "Kawasaki: linfonodomegalia típica?", "b": "<b>Cervical unilateral &gt; 1,5 cm<\/b> (adenomegalia generalizada não é Kawasaki)."}, {"id": "iped-35", "g": "Otite", "f": "Resfriado x otite: diferença na otoscopia?", "b": "Resfriado: secreção sem hiperemia importante, sem nível/abaulamento. <b>Abaulamento<\/b> é o sinal mais característico de otite média."}, {"id": "iped-36", "g": "Pneumonia pediátrica", "f": "Por que não iniciar com amoxicilina-clavulanato de rotina na pneumonia infantil?", "b": "Cobre <b>H. influenzae<\/b> (betalactamase); pneumococo costuma ser sensível à amoxicilina simples."}, {"id": "iped-37", "g": "Exantemas", "f": "Resumo: doenças exantemáticas da infância", "b": "<table><tr><th>Doença<\/th><th>Pista<\/th><\/tr><tr><td>Sarampo<\/td><td>3 Cs, Koplik, céfalo-caudal; PEES<\/td><\/tr><tr><td>Rubéola<\/td><td>Adenomegalia retroauricular; SRC<\/td><\/tr><tr><td>Eritema infeccioso<\/td><td>Parvovírus B19, face esbofeteada, rendilhado; crise aplástica<\/td><\/tr><tr><td>Exantema súbito<\/td><td>HHV-6, 3 dias de febre alta, exantema após; convulsão febril<\/td><\/tr><tr><td>Varicela<\/td><td>Pleomorfismo; cerebelite<\/td><\/tr><tr><td>Escarlatina<\/td><td>Estreptococo, lixa, Pastia, Filatov; antibiótico<\/td><\/tr><tr><td>Mão-pé-boca<\/td><td>Coxsackie A16<\/td><\/tr><tr><td>Kawasaki<\/td><td>FEBRÃO; imunoglobulina + AAS; eco<\/td><\/tr><\/table>"}];
+var KEY='fc-iamspe-pediatria-e-emergencia';
+var st={}; try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+var groups=[]; DATA.forEach(function(c){if(groups.indexOf(c.g)<0)groups.push(c.g)});
+var sel='__all', order=[], pos=0, flipped=false, shuffled=false, onlyerr=false;
+function clean(h){return String(h).replace(/<script[\s\S]*?<\/script>/gi,'').replace(/ on\w+="[^"]*"/gi,'')}
+function pool(){return DATA.filter(function(c){return (sel==='__all'||c.g===sel)&&(!onlyerr||st[c.id]==='n')})}
+function build(){order=pool().map(function(c){return c.id}); if(shuffled){for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}} pos=0;flipped=false;render();list()}
+function byId(id){return DATA.filter(function(c){return c.id===id})[0]}
+function chips(){var h='<button class="chip" data-g="__all" aria-pressed="'+(sel==='__all')+'">Todos<small>'+DATA.length+'</small></button>';
+  groups.forEach(function(g){var n=DATA.filter(function(c){return c.g===g}).length;h+='<button class="chip" data-g="'+g.replace(/"/g,'&quot;')+'" aria-pressed="'+(sel===g)+'">'+g+'<small>'+n+'</small></button>'});
+  $('chips').innerHTML=h;
+  $('chips').querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){sel=b.getAttribute('data-g');chips();build()})})}
+function stats(){var scope=DATA.filter(function(c){return sel==='__all'||c.g===sel});var g=0,r=0;scope.forEach(function(c){if(st[c.id]==='y')g++;else if(st[c.id]==='n')r++});
+  $('pg').style.width=(g/scope.length*100)+'%';$('pr').style.width=(r/scope.length*100)+'%';
+  $('s1').textContent=scope.length+' cards no tema';$('s2').textContent=g+' acertos';$('s3').textContent=r+' erros · '+(scope.length-g-r)+' novos'}
+function render(){stats();var c=$('card');
+  if(!order.length){c.className='card';c.innerHTML='<div class="txt"><div>'+(onlyerr?'Nenhum erro neste tema. Bom trabalho.':'Sem cards neste filtro.')+'</div></div>';$('act').hidden=true;return}
+  var k=byId(order[pos]);c.className='card'+(flipped?' back':'');
+  c.innerHTML='<span class="tag">'+k.g+' · '+(pos+1)+' de '+order.length+'</span><div class="txt"><div>'+clean(flipped?k.b:k.f)+'</div></div><span class="hint">'+(flipped?'Você acertou?':'Toque para ver a resposta')+'</span>';
+  $('act').hidden=!flipped}
+function go(d){if(!order.length)return;pos=(pos+d+order.length)%order.length;flipped=false;render()}
+function mark(v){var id=order[pos];st[id]=v;save();if(onlyerr&&v==='y'){order.splice(pos,1);if(pos>=order.length)pos=0;flipped=false;render();return}go(1)}
+$('card').addEventListener('click',function(){if(!order.length)return;flipped=!flipped;render()});
+$('yes').addEventListener('click',function(){mark('y')});$('no').addEventListener('click',function(){mark('n')});
+$('next').addEventListener('click',function(){go(1)});$('prev').addEventListener('click',function(){go(-1)});
+$('shuf').addEventListener('click',function(){shuffled=!shuffled;this.setAttribute('aria-pressed',shuffled);build()});
+$('onlyerr').addEventListener('click',function(){onlyerr=!onlyerr;this.setAttribute('aria-pressed',onlyerr);build()});
+$('reset').addEventListener('click',function(){if(this.dataset.armed){st={};save();delete this.dataset.armed;this.textContent='Zerar progresso';build()}else{this.dataset.armed=1;this.textContent='Toque de novo para confirmar';var b=this;setTimeout(function(){delete b.dataset.armed;b.textContent='Zerar progresso'},3000)}});
+$('mode').addEventListener('click',function(){var l=$('listv').hidden;$('listv').hidden=!l;$('study').hidden=l;this.setAttribute('aria-pressed',l);this.textContent=l?'Modo estudo':'Modo lista'});
+function list(){var q=($('q').value||'').toLowerCase();var h='';DATA.filter(function(c){return(sel==='__all'||c.g===sel)&&(!q||(c.f+' '+c.b).toLowerCase().indexOf(q)>=0)}).forEach(function(c){h+='<details class="li"><summary>'+clean(c.f)+'</summary><p>'+clean(c.b)+'</p></details>'});
+  $('items').innerHTML=h||'<div class="empty">Nada encontrado.</div>'}
+$('q').addEventListener('input',list);
+document.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT')return;if(e.key===' '||e.key==='Enter'){if(document.activeElement===$('card'))return;e.preventDefault();$('card').click()}else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)});
+chips();build();
+})();
+</script>
+
+
+
+<style id="v4-meu-locus">
+/* V4 meu locus: sobrescreve os tokens e as fontes do material original */
+:root{color-scheme:dark;--accent:#D9B8FF!important;--accent-soft:#2E2160!important;--bad:#FF8FA3!important;--bad-soft:#3A1838!important;--bg:#100C2A!important;--fg:#EDE6FF!important;--line:#3A2F66!important;--muted:#B9AED6!important;--ok:#7DDBA8!important;--ok-soft:#15302A!important;--surface:rgba(26,20,64,.88)!important;}
+html{background:#0B0820}
+body{background:url("padrao-lilas.png") 0 0/620px auto repeat,
+  radial-gradient(760px 460px at 50% -6%,rgba(168,96,216,.34) 0%,rgba(168,96,216,0) 62%),
+  radial-gradient(600px 420px at 100% 100%,rgba(58,91,208,.18) 0%,rgba(58,91,208,0) 60%),
+  linear-gradient(180deg,#100C2A 0%,#0B0820 100%)!important;background-attachment:fixed!important;background-color:#100C2A!important;color:#EDE6FF!important;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0}
+h1,h2{font-family:"Playfair Display",Georgia,serif!important;letter-spacing:-.01em}
+h1{font-weight:800!important}
+a{color:#D9B8FF}
+::selection{background:#A860D8;color:#fff}
+.ml-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  max-width:1100px;margin:0 auto;padding:14px 16px 0;font-family:Inter,system-ui,sans-serif}
+.ml-back{color:#D9B8FF;text-decoration:none;font-size:.9rem;font-weight:600;border:1px solid rgba(216,184,255,.26);
+  border-radius:99px;padding:6px 14px;background:rgba(160,96,216,.10)}
+.ml-back:hover,.ml-back:focus-visible{background:rgba(160,96,216,.22);outline:none}
+.ml-brand{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:1.15rem;color:#EDE6FF;letter-spacing:-.01em}
+.ml-brand i{font-style:italic;background:linear-gradient(90deg,#3A5BD0,#A860D8);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.ml-note{max-width:1100px;margin:10px auto 0;padding:0 16px;font-family:Inter,system-ui,sans-serif;font-size:.82rem;color:#B9AED6}
+.ml-note span{display:block;border:1px solid rgba(216,184,255,.26);border-left:3px solid #A860D8;border-radius:8px;padding:8px 12px;background:rgba(160,96,216,.08)}
+.ml-warn{position:sticky;top:0;z-index:60;background:#2A0F2E;border-bottom:1px solid #FB923C;color:#FFE4CC;
+  font-family:Inter,system-ui,sans-serif;font-size:.85rem;line-height:1.4;padding:8px 16px;text-align:center}
+.ml-warn b{color:#FB923C}
+@media print{.ml-top,.ml-note,.ml-warn{display:none}}
+</style>
+<script>if (window.self !== window.top) { let t = document.querySelector(".ml-top"); if(t) t.style.display = "none"; }</script>
+</body>
+</html>
